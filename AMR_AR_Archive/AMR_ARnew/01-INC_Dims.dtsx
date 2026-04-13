@@ -1,0 +1,1200 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/23/2013 11:18:33 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{C90B11A9-9F97-4468-ABC8-230F2894AF67}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:MaxConcurrentExecutables="2"
+  DTS:ObjectName="01-INC_Dims"
+  DTS:PackageType="5"
+  DTS:VersionBuild="35"
+  DTS:VersionGUID="{FE74D430-59BE-4D0B-9933-10EBE06C1061}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AR DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{BC3F7970-F067-4F09-A2CD-669ECD9F5BB7}"
+      DTS:ObjectName="AR DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C6A8D3B1-BA23-4069-A5E1-00AB1148870A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{77D4323D-9F13-4A78-9A12-7BD6181CE0B9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditTable">
+      <DTS:VariableValue
+        DTS:DataType="8">Logs.Dim_Audit</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D6BC236D-C918-4FE2-BF0E-3C8461791194}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PackageType">
+      <DTS:VariableValue
+        DTS:DataType="8">Incremental Load</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EFE1FB88-5753-4FAB-A4FF-32D9BDBAF261}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ParentID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EB3F5218-8CF5-4F2C-85FB-1344AF68AC98}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;insert into &quot; + @[User::AuditTable] + &quot; (&#xA;ParentAuditID,&#xA;PackageName,&#xA;PackageGUID,&#xA;PackageVersionGUID,&#xA;PackageVersionMajor,&#xA;PackageVersionMinor,&#xA;TableName,&#xA;UserName,&#xA;MachineName,&#xA;ExecStartDT,&#xA;PackageType,&#xA;Success)&#xA;VALUES&#xA;(&quot;+ (DT_WSTR,10)@[User::ParentID] + &quot;,'&quot;&#xA;+ (DT_WSTR,50)@[System::PackageName] + &quot;', '&quot;&#xA;+ (DT_WSTR,50)@[System::PackageID] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::VersionGUID] + &quot;',&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMajor]+ &quot;,&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMinor]+ &quot;,'&quot;&#xA;+@[User::TableName]+&quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::UserName] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::MachineName] + &quot;','&quot;&#xA;+(DT_WSTR,50)@[System::StartTime] +&quot;','&quot;&#xA;+ (DT_WSTR,50) @[User::PackageType]&#xA;+ &quot;','N');&#xA;&#xA;select ? = scope_identity()&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQLCreateAuditRecord">
+      <DTS:VariableValue
+        DTS:DataType="8">insert into Logs.Dim_Audit (
+ParentAuditID,
+PackageName,
+PackageGUID,
+PackageVersionGUID,
+PackageVersionMajor,
+PackageVersionMinor,
+TableName,
+UserName,
+MachineName,
+ExecStartDT,
+PackageType,
+Success)
+VALUES
+(0,'01-INC_Dims', '{C90B11A9-9F97-4468-ABC8-230F2894AF67}','{FE74D430-59BE-4D0B-9933-10EBE06C1061}',1,0,'All_Dims','EMSC\sarahsharipova','VASTEADML059','5/12/2025 1:52:33 PM','Incremental Load','N');
+
+select ? = scope_identity()</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0BD1D794-044F-488A-A8B2-CA44A8373A26}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;update &quot; + @[User::AuditTable] + &quot; set &#xA;ExecEndDT='&quot; + (DT_WSTR,50)GETDATE() + &quot;',&#xA;Success='Y'&#xA;where AR_ETL_AuditID=&quot; + (DT_WSTR,50)@[User::AuditID] + &quot;;&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQLUpdateAuditRecord">
+      <DTS:VariableValue
+        DTS:DataType="8">update Logs.Dim_Audit set 
+ExecEndDT='2025-05-12 13:52:50.222000000',
+Success='Y'
+where AR_ETL_AuditID=0;</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1B4D2D8B-2486-423C-88D0-A777A00DAE4B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">All_Dims</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\ANC"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{67C4B965-65F8-4D3F-87A8-1C9C6781A306}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ANC">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Account Status"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{A6794F05-7661-488A-BA99-87AF5D89BD25}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Account Status"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_AccountStatus.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Base Procedure"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{1443EAD0-E58D-4287-9CB3-2FC7B179E7DD}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Base Procedure"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_BaseProcedure.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Caller"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{4256599A-64B6-4B7D-9BDF-FB653E0CE7CF}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Caller"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_Caller.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Collection Plan"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{F903FE97-949E-4E05-88A5-3B33DAC0216F}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Collection Plan"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_CollectionPlan.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Contract"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{CDA011CC-CCDD-4853-B519-A200EA0BC994}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Contract"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_Contract.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Denial"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{FEBC0DB8-575B-4CAF-B8BB-FE48E42F2176}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Denial"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_Denial.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Diagnosis"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{0169F3B0-89B8-46E7-AD1E-BF3470570706}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Diagnosis"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_Diagnosis.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Financial Class"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{E69AADD3-D5FF-4741-9136-AA4049EC0D85}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Financial Class"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_FinancialClass.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\ICD10Diagnosis"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{9129D773-3186-4C47-8BDF-945B8E874DED}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="ICD10Diagnosis"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_ICD10Diagnosis.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Insurance Category"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{0FFDF361-C540-40C0-B3FC-93E8109242CB}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insurance Category"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_InsuranceCategory.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Insurance Codes"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{D654D33A-F48E-426E-BDA0-6744278FFB14}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insurance Codes"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_InsuranceCodes.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Insurance Group"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{E1BC92B8-AA26-4FBB-81F1-C3D92A016462}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insurance Group"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_InsuranceGroup.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Location"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{89A94239-824D-4BB2-B462-3586D1AE51CB}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Location"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_Location.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Modifier"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{621BD7E3-CEE7-43B3-A862-8EFECA6D8341}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Modifier"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_Modifier.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ANC\Trip Status"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{46AA5072-2F88-4532-BC2B-77EDD56B3F4C}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Trip Status"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_ANC_TripStatus.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Business"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{051AAFDB-33C8-41AA-8B8C-5DA75A2C8B80}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Business"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>INC_ANC_Business.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CE70B37F-A7B0-4B03-80D6-23E2685A88D1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BC3F7970-F067-4F09-A2CD-669ECD9F5BB7}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLCreateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\MEDS"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{4B82C6EE-7647-4750-814C-D78980D77EB6}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="MEDS"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>INC_MEDS.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Ops Unfiled"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{3144AB53-5B98-4E5F-8F78-E3382BE93EE4}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Ops Unfiled"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>INC_OpsUnfiled.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{F72A1599-8A3F-4B0F-912E-6003D4076B32}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\PCS Status"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{F8EB4ADA-9C48-489B-AEB2-B2952B3249B0}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="PCS Status"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_TW_PCSStatus.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Signature Invalid"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{04C0879D-23F6-473D-969A-BEFDB216C967}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Signature Invalid"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_TW_SignatureInvalid.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Signature Status"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{61CD58CA-B981-412E-8222-C54D9E3BF748}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Signature Status"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>INC_TW_SignatureStatus.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\TOB"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{CFEF44A7-F73D-4BA5-8DCC-8AA31E0C6D8C}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="TOB"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>INC_TOB.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5439CBB2-AED2-49BF-8024-F3BEA0492014}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BC3F7970-F067-4F09-A2CD-669ECD9F5BB7}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLUpdateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B581A6B9-69C5-4552-BF3A-F834BAF68900}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Business" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{DDFFF542-DE2C-4782-B77A-294674EFAF2A}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\MEDS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{AE41262B-9494-4F32-B6FA-0A151BB1DD3A}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\Ops Unfiled" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 11]"
+      DTS:CreationName=""
+      DTS:DTSID="{1EA62616-5CC3-4119-91E6-270C14359C1F}"
+      DTS:From="Package\Ops Unfiled"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 11"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{AD5B05FC-C0C2-4E7E-BDD8-02FACA37A2A9}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\TOB" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{CDD219DC-F8E6-4A36-8458-6008D3ECFCE0}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Sequence Container" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{36C8F32B-5BCE-4E95-81E2-1080B2F695BC}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\ANC" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{1DC0C019-9FB6-42DA-864D-F6935C818578}"
+      DTS:From="Package\ANC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{B0B3E20A-89FD-46FC-823D-3B5BB2EA2817}"
+      DTS:From="Package\Business"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{A075209F-225E-4352-B828-579CE52DC5E2}"
+      DTS:From="Package\MEDS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{DD8EEF6B-E30B-4E7D-B51D-5D15D6642828}"
+      DTS:From="Package\TOB"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 8"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{5A784C37-7001-4932-82D0-4FC19266E273}"
+      DTS:From="Package\Sequence Container"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 9"
+      DTS:To="Package\Update Audit Record" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Account Status"
+          TopLeft="42.9811320754717,15.5660377358491" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Base Procedure"
+          TopLeft="205.811320754717,15.5660377358491" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Caller"
+          TopLeft="354.603773584906,17.2264150943396" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Collection Plan"
+          TopLeft="533.358490566038,16.2075471698113" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Contract"
+          TopLeft="42.5448113300679,86.1320754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Denial"
+          TopLeft="204.905660377358,82.1320754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Diagnosis"
+          TopLeft="361.660377358491,89.1132075471698" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Financial Class"
+          TopLeft="529.396226415094,85.1132075471698" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\ICD10Diagnosis"
+          TopLeft="535.735849056604,221.905660377359" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Insurance Category"
+          TopLeft="54.1509433962265,152.668867912905" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Insurance Codes"
+          TopLeft="206.905660377358,157.423584894037" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Insurance Group"
+          TopLeft="64.1132075471699,298.178301875169" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Location"
+          TopLeft="537.396226415094,151.754716981132" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Modifier"
+          TopLeft="57.1698113207547,226.660377358491" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ANC\Trip Status"
+          TopLeft="231.88679245283,227.310377346868" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="809.333333333334,510"
+          Size="809.333333333334,554"
+          Id="Package\ANC"
+          TopLeft="1030,109.5" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Business"
+          TopLeft="4.87500000931342,365.149999988377" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Create Audit Record"
+          TopLeft="596.5,5.49999999999977" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\MEDS"
+          TopLeft="203.124999990687,364.5" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Ops Unfiled"
+          TopLeft="398.875000009313,365.149999988377" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Sequence Container\PCS Status"
+          TopLeft="16.9433962264151,13.9056603773585" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Sequence Container\Signature Invalid"
+          TopLeft="14,70.4801886676224" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Sequence Container\Signature Status"
+          TopLeft="16.6627358397434,139.104716992755" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="176,238.666666666667"
+          Size="176,282.666666666667"
+          Id="Package\Sequence Container"
+          TopLeft="793.5,256.5" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\TOB"
+          TopLeft="596.5,365.149999988377" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Update Audit Record"
+          TopLeft="596.5,723.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="618.785714285714,49.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-545.910714276401,315.649999988377"
+              Start="0,0"
+              End="-545.910714276401,308.149999988377">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,73.9136075920679" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,73.9136075920679"
+                    Point2="0,77.9136075920679"
+                    Point3="-4,77.9136075920679" />
+                  <mssgle:LineSegment
+                    End="-541.910714276401,77.9136075920679" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-541.910714276401,77.9136075920679"
+                    Point2="-545.910714276401,77.9136075920679"
+                    Point3="-545.910714276401,81.9136075920679" />
+                  <mssgle:LineSegment
+                    End="-545.910714276401,308.149999988377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="637.071428571429,49.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-365.946428580742,315"
+              Start="0,0"
+              End="-365.946428580742,307.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,113.71052631579" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,113.71052631579"
+                    Point2="0,117.71052631579"
+                    Point3="-4,117.71052631579" />
+                  <mssgle:LineSegment
+                    End="-361.946428580742,117.71052631579" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-361.946428580742,117.71052631579"
+                    Point2="-365.946428580742,117.71052631579"
+                    Point3="-365.946428580742,121.71052631579" />
+                  <mssgle:LineSegment
+                    End="-365.946428580742,307.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="655.357142857143,49.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-188.48214284783,315.649999988377"
+              Start="0,0"
+              End="-188.48214284783,308.149999988377">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,142.450225219833" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,142.450225219833"
+                    Point2="0,146.450225219833"
+                    Point3="-4,146.450225219833" />
+                  <mssgle:LineSegment
+                    End="-184.48214284783,146.450225219833" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-184.48214284783,146.450225219833"
+                    Point2="-188.48214284783,146.450225219833"
+                    Point3="-188.48214284783,150.450225219833" />
+                  <mssgle:LineSegment
+                    End="-188.48214284783,308.149999988377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 11]"
+          TopLeft="466.875000009313,409.149999988377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="188.48214284783,314.350000011623"
+              Start="0,0"
+              End="188.48214284783,306.850000011623">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,164.502927934158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,164.502927934158"
+                    Point2="0,168.502927934158"
+                    Point3="4,168.502927934158" />
+                  <mssgle:LineSegment
+                    End="184.48214284783,168.502927934158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="184.48214284783,168.502927934158"
+                    Point2="188.48214284783,168.502927934158"
+                    Point3="188.48214284783,172.502927934158" />
+                  <mssgle:LineSegment
+                    End="188.48214284783,306.850000011623" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="673.642857142857,49.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.14285714285711,315.649999988377"
+              Start="0,0"
+              End="-9.14285714285711,308.149999988377">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,142.450225219833" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,142.450225219833"
+                    Point2="0,146.450225219833"
+                    Point3="-4,146.450225219833" />
+                  <mssgle:LineSegment
+                    End="-5.14285714285711,146.450225219833" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.14285714285711,146.450225219833"
+                    Point2="-9.14285714285711,146.450225219833"
+                    Point3="-9.14285714285711,150.450225219833" />
+                  <mssgle:LineSegment
+                    End="-9.14285714285711,308.149999988377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="691.928571428571,49.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="189.571428571429,207"
+              Start="0,0"
+              End="189.571428571429,199.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,73.3526315789474" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,73.3526315789474"
+                    Point2="0,77.3526315789474"
+                    Point3="4,77.3526315789474" />
+                  <mssgle:LineSegment
+                    End="185.571428571429,77.3526315789474" />
+                  <mssgle:CubicBezierSegment
+                    Point1="185.571428571429,77.3526315789474"
+                    Point2="189.571428571429,77.3526315789474"
+                    Point3="189.571428571429,81.3526315789474" />
+                  <mssgle:LineSegment
+                    End="189.571428571429,199.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="710.214285714286,49.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="724.452380952381,60.0000000000002"
+              Start="0,0"
+              End="724.452380952381,52.5000000000002">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.8101265822786" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.8101265822786"
+                    Point2="0,14.8101265822786"
+                    Point3="4,14.8101265822786" />
+                  <mssgle:LineSegment
+                    End="720.452380952381,14.8101265822786" />
+                  <mssgle:CubicBezierSegment
+                    Point1="720.452380952381,14.8101265822786"
+                    Point2="724.452380952381,14.8101265822786"
+                    Point3="724.452380952381,18.8101265822786" />
+                  <mssgle:LineSegment
+                    End="724.452380952381,52.5000000000002" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="1434.66666666667,663.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-724.452380952381,60"
+              Start="0,0"
+              End="-724.452380952381,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.1898734177215" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,41.1898734177215"
+                    Point2="0,45.1898734177215"
+                    Point3="-4,45.1898734177215" />
+                  <mssgle:LineSegment
+                    End="-720.452380952381,45.1898734177215" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-720.452380952381,45.1898734177215"
+                    Point2="-724.452380952381,45.1898734177215"
+                    Point3="-724.452380952381,49.1898734177215" />
+                  <mssgle:LineSegment
+                    End="-724.452380952381,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="72.8750000093134,409.149999988377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="545.910714276401,314.350000011623"
+              Start="0,0"
+              End="545.910714276401,306.850000011623">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,232.757278489767" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,232.757278489767"
+                    Point2="0,236.757278489767"
+                    Point3="4,236.757278489767" />
+                  <mssgle:LineSegment
+                    End="541.910714276401,236.757278489767" />
+                  <mssgle:CubicBezierSegment
+                    Point1="541.910714276401,236.757278489767"
+                    Point2="545.910714276401,236.757278489767"
+                    Point3="545.910714276401,240.757278489767" />
+                  <mssgle:LineSegment
+                    End="545.910714276401,306.850000011623" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="271.124999990687,408.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="365.946428580742,315"
+              Start="0,0"
+              End="365.946428580742,307.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,193.289473684211" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,193.289473684211"
+                    Point2="0,197.289473684211"
+                    Point3="4,197.289473684211" />
+                  <mssgle:LineSegment
+                    End="361.946428580742,197.289473684211" />
+                  <mssgle:CubicBezierSegment
+                    Point1="361.946428580742,197.289473684211"
+                    Point2="365.946428580742,197.289473684211"
+                    Point3="365.946428580742,201.289473684211" />
+                  <mssgle:LineSegment
+                    End="365.946428580742,307.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 8]"
+          TopLeft="664.5,409.149999988377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.14285714285711,314.350000011623"
+              Start="0,0"
+              End="9.14285714285711,306.850000011623">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,164.502927934158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,164.502927934158"
+                    Point2="0,168.502927934158"
+                    Point3="4,168.502927934158" />
+                  <mssgle:LineSegment
+                    End="5.14285714285711,168.502927934158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.14285714285711,168.502927934158"
+                    Point2="9.14285714285711,168.502927934158"
+                    Point3="9.14285714285711,172.502927934158" />
+                  <mssgle:LineSegment
+                    End="9.14285714285711,306.850000011623" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 9]"
+          TopLeft="881.5,539.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-189.571428571429,184.333333333333"
+              Start="0,0"
+              End="-189.571428571429,176.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,111.450877192982" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,111.450877192982"
+                    Point2="0,115.450877192982"
+                    Point3="-4,115.450877192982" />
+                  <mssgle:LineSegment
+                    End="-185.571428571429,115.450877192982" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-185.571428571429,115.450877192982"
+                    Point2="-189.571428571429,115.450877192982"
+                    Point3="-189.571428571429,119.450877192982" />
+                  <mssgle:LineSegment
+                    End="-189.571428571429,176.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AR DW]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

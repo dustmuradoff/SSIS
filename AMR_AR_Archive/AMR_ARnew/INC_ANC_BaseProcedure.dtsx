@@ -1,0 +1,2159 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/8/2013 4:42:46 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{019EB932-FA44-4F8D-BDAA-C55FA09F1E26}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="INC_ANC_BaseProcedure"
+  DTS:PackageType="5"
+  DTS:VersionBuild="135"
+  DTS:VersionGUID="{A74F88E9-F964-4BC9-BFE4-D683F5F17836}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Ancillary Tables]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F1DD0839-AF8E-4051-9A06-DF5245921B7C}"
+      DTS:ObjectName="Ancillary Tables">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=EMSCDWH_CTRL;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AR DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1040DC96-832D-4FCE-86C7-E8A0A5648B05}"
+      DTS:ObjectName="AR DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Insert Error Records]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{455C484A-8ABC-4F28-B737-ECD1A49CAA8A}"
+      DTS:ObjectName="Insert Error Records">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::ErrorFileSourceInsert]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\ANC.BaseProcedure_Insert_2025-05-12_135244.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="7"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FE"
+              DTS:DTSID="{AAF98EDB-2509-4D31-82C9-721ACCE219F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CreatedDate"
+              DTS:DTSID="{FF17D8B4-72F5-4A90-80D8-9985F1E466CA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ModifiedDate"
+              DTS:DTSID="{50619FCA-DA2A-4444-ACD3-18296F0BD5BF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureKey"
+              DTS:DTSID="{C450F67C-F74D-47D3-93F3-3962BA41FAEC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="5"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureCode"
+              DTS:DTSID="{47AE247B-0C00-4387-8688-762A45223406}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureName"
+              DTS:DTSID="{A59657A6-4490-4764-9073-6F7F978BBF36}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureDate"
+              DTS:DTSID="{4CD5F3D0-5AFF-4E9D-9EEE-02A3A718C079}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{4CDA935D-D539-43E5-88C2-7D4B2D99CC54}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{2AA980C4-4FC2-4510-80A3-A3CCE7C488CF}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Update Error Records]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{25BCD747-2DB3-4D06-A5AB-7AE0FB3E90FF}"
+      DTS:ObjectName="Update Error Records">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::ErrorFileSourceUpdate]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\ANC.BaseProcedure_Update_2025-05-12_135244.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="7"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FE"
+              DTS:DTSID="{71726A77-D9B6-4D51-8889-316BC80D9261}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CreatedDate"
+              DTS:DTSID="{9FE57E7E-C447-4BEC-BEDA-0217F13F52B4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ModifiedDate"
+              DTS:DTSID="{D328FD6D-9E6A-45D4-B2EA-1079580054F2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureKey"
+              DTS:DTSID="{0FFF3EE1-90AC-41D6-B290-67D917ADE34F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="5"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureCode"
+              DTS:DTSID="{A51725E8-9C9C-424C-B431-96644833903B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureName"
+              DTS:DTSID="{4C776AEB-2AFA-4CEA-9024-2E1F5DD3592C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BaseProcedureDate"
+              DTS:DTSID="{AF80778F-E345-4A85-B4B8-F5455A01D77C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{B8345CC2-AE76-412D-9105-F90040165390}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{C74F0072-3DCA-4B52-ABCB-93AF81049970}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="AuditID"
+      DTS:ConfigurationVariable="\Package.Variables[User::ParentID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{F19BE8C3-F26C-4F78-AA63-2B08C9987CC9}"
+      DTS:ObjectName="SetParentID" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{94508113-9EE7-4313-BF50-02935128A049}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8FD63AF5-61C6-456B-8DC9-80E329920AA7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditTable">
+      <DTS:VariableValue
+        DTS:DataType="8">Logs.Dim_Audit</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{10DDDF50-10AF-49E9-B898-84526F31E6AB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{18BF72B7-3093-453F-89C7-5C92A09354B7}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="REPLACE(REPLACE(REPLACE(REPLACE(@[User::ErrorFilePath] +  @[User::TableName] + &quot;_Insert_&quot; + (DT_WSTR,50) (DT_DBTIMESTAMP) @[System::StartTime] + &quot;.txt&quot;,,&quot;:&quot;,&quot;&quot;),&quot;[&quot;,&quot;&quot;),&quot;]&quot;,&quot;&quot;),&quot; &quot;,&quot;_&quot;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFileSourceInsert">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\ANC.BaseProcedure_Insert_2025-05-12_135244.txt</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4C639D69-0FC6-4E9A-968C-4ED4AE1F97ED}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="REPLACE(REPLACE(REPLACE(REPLACE(@[User::ErrorFilePath] +  @[User::TableName] + &quot;_Update_&quot; + (DT_WSTR,50) (DT_DBTIMESTAMP) @[System::StartTime] + &quot;.txt&quot;,,&quot;:&quot;,&quot;&quot;),&quot;[&quot;,&quot;&quot;),&quot;]&quot;,&quot;&quot;),&quot; &quot;,&quot;_&quot;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFileSourceUpdate">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\ANC.BaseProcedure_Update_2025-05-12_135244.txt</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{169CCC8F-7486-4A85-B4D9-75D61A81DF51}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxCreatedDT"
+      DTS:RaiseChangedEvent="True">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F41A3DF9-7C44-4AC2-8F91-011584D55D9C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxModifiedDT">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{986BC6FB-277C-4D1C-831D-4ECC98FB9DA3}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PackageType">
+      <DTS:VariableValue
+        DTS:DataType="8">Incremental Load</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4AD78BB5-049F-4E96-9527-DE02A67ECC0C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ParentID">
+      <DTS:VariableValue
+        DTS:DataType="3">-1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9AC3A1AF-38D7-43D8-A5C4-BDA50911D11D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::RowCountInsertError]+@[User::RowCountUpdateError]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC82BF93-3589-408E-883C-4A36CA2A746C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountExtract">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B0943907-19DB-4A62-8E93-9B62CA87407C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountInsert">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{02FBFFC9-7C4C-4832-BD93-4B33859C25AE}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountInsertError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EB990C66-7DDF-489D-BF39-4FB2AA502C93}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountTableFinal">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CF155C78-A34B-4B0E-BD2A-E4A1EEC57236}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountTableInitial">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FFBB7933-F333-4C45-9633-D92DD098AD98}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountUpdate">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{75231198-E8BD-4D20-9BF2-5E9786D418D3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountUpdateError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1CB615E1-D44F-4DBF-B9FB-D5080F22097C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">ANC.BaseProcedure</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E3FD2771-195C-49AC-871C-98D673F77B33}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{72953608-D5BB-4660-B461-AEEE2DDD80FE}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select * from &quot; + @[User::TableName] + &quot; where &#xA;createddate&gt;'&quot; +@[User::MaxCreatedDT]  + &quot;' or &#xA;modifieddate&gt;'&quot; + @[User::MaxModifiedDT] + &quot;'&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLLoadSelectStatement">
+          <DTS:VariableValue
+            DTS:DataType="8">select * from ANC.BaseProcedure where 
+createddate&gt;'' or 
+modifieddate&gt;''</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy Data\CTRL DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="CTRL DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[ANC].[AccountStatus]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable">User::TableName</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from ANC.Modifier where 
+createddate&gt;'10/11/2013 9:56:00 AM' or
+modifieddate&gt;'10/11/2013 9:56:00 AM'</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SQLLoadSelectStatement</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\CTRL DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ancillary Tables]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ancillary Tables]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[FE]"
+                      length="7"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]"
+                      name="FE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[CreatedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[CreatedDate]"
+                      name="CreatedDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[ModifiedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[ModifiedDate]"
+                      name="ModifiedDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureKey]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureKey]"
+                      name="BaseProcedureKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureCode]"
+                      length="5"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]"
+                      name="BaseProcedureCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureName]"
+                      length="30"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureName]"
+                      name="BaseProcedureName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureDate]"
+                      name="BaseProcedureDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      name="FE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureKey]"
+                      dataType="i4"
+                      name="BaseProcedureKey" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureCode]"
+                      dataType="wstr"
+                      length="5"
+                      name="BaseProcedureCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureName]"
+                      dataType="wstr"
+                      length="30"
+                      name="BaseProcedureName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[BaseProcedureDate]"
+                      dataType="dbDate"
+                      name="BaseProcedureDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureKey]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureKey]"
+                      name="BaseProcedureKey" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureCode]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureCode]"
+                      name="BaseProcedureCode" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureName]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureName]"
+                      name="BaseProcedureName" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[BaseProcedureDate]"
+                      name="BaseProcedureDate" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[FE]"
+                      name="FE" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[CreatedDate]"
+                      name="CreatedDate" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ModifiedDate]"
+                      name="ModifiedDate" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Get Extract count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Get Extract count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountExtract</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Get Extract count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Insert Error Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Insert Error Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountInsertError</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Insert Error Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Insert Error Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Insert Error Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Insert Error Txt"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Insert Error Txt"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Insert Error Txt.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Insert Error Records]"
+                  connectionManagerRefId="Package.ConnectionManagers[Insert Error Records]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[FE]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="FE"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[FE]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[CreatedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedDate"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[CreatedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[CreatedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[ModifiedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifiedDate"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ModifiedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[ModifiedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureKey]"
+                      cachedDataType="i4"
+                      cachedName="BaseProcedureKey"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureKey]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureKey]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureCode]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="BaseProcedureCode"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureCode]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="BaseProcedureName"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureName]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureName]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureDate]"
+                      cachedDataType="dbDate"
+                      cachedName="BaseProcedureDate"
+                      externalMetadataColumnId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      name="FE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureKey]"
+                      dataType="i4"
+                      name="BaseProcedureKey" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureCode]"
+                      dataType="wstr"
+                      length="5"
+                      name="BaseProcedureCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureName]"
+                      dataType="wstr"
+                      length="30"
+                      name="BaseProcedureName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureDate]"
+                      dataType="dbDate"
+                      name="BaseProcedureDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Inserted Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Inserted Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountInsert</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Inserted Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Inserted Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Inserted Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Inserted Rows - AR DW"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Inserted Rows - AR DW"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable">User::TableName</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">4</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Inserted Rows - AR DW.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AR DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AR DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].Columns[FE]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="FE"
+                      externalMetadataColumnId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[FE]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].Columns[CreatedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedDate"
+                      externalMetadataColumnId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[CreatedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[CreatedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].Columns[ModifiedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifiedDate"
+                      externalMetadataColumnId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[ModifiedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[ModifiedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].Columns[BaseProcedureCode]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="BaseProcedureCode"
+                      externalMetadataColumnId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureCode]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].Columns[BaseProcedureName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="BaseProcedureName"
+                      externalMetadataColumnId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureName]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureName]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].Columns[BaseProcedureDate]"
+                      cachedDataType="dbDate"
+                      cachedName="BaseProcedureDate"
+                      externalMetadataColumnId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      name="FE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureKey]"
+                      dataType="i4"
+                      name="BaseProcedureKey" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="BaseProcedureCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureName]"
+                      dataType="wstr"
+                      length="30"
+                      name="BaseProcedureName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input].ExternalColumns[BaseProcedureDate]"
+                      dataType="dbDate"
+                      name="BaseProcedureDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Update Error Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Update Error Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountUpdateError</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Update Error Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Update Error Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Update Error Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Update Error Txt"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Update Error Txt"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Update Error Txt.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Update Error Records]"
+                  connectionManagerRefId="Package.ConnectionManagers[Update Error Records]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[FE]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="FE"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[FE]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[CreatedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedDate"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[CreatedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[CreatedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[ModifiedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifiedDate"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ModifiedDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[ModifiedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureKey]"
+                      cachedDataType="i4"
+                      cachedName="BaseProcedureKey"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureKey]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureKey]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureCode]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="BaseProcedureCode"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureCode]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="BaseProcedureName"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureName]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureName]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].Columns[BaseProcedureDate]"
+                      cachedDataType="dbDate"
+                      cachedName="BaseProcedureDate"
+                      externalMetadataColumnId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureDate]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      name="FE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureKey]"
+                      dataType="i4"
+                      name="BaseProcedureKey" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureCode]"
+                      dataType="wstr"
+                      length="5"
+                      name="BaseProcedureCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureName]"
+                      dataType="wstr"
+                      length="30"
+                      name="BaseProcedureName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input].ExternalColumns[BaseProcedureDate]"
+                      dataType="dbDate"
+                      name="BaseProcedureDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Update or Insert"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;5"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="Update or Insert"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [ANC].[BaseProcedure]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [ANC].[BaseProcedure]) [refTable]
+where [refTable].[FE] = ? and [refTable].[BaseProcedureCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="BaseProcedureKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="BaseProcedureCode" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="BaseProcedureName" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="BaseProcedureDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FE" dataType="DT_WSTR" length="7" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CreatedDate" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ModifiedDate" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]};#{Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Update or Insert.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AR DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AR DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Update or Insert.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Update or Insert.Inputs[Lookup Input].Columns[BaseProcedureCode]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="BaseProcedureCode"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">BaseProcedureCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Copy Data\Update or Insert.Inputs[Lookup Input].Columns[FE]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="FE"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FE</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Update or Insert.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Copy Data\Update or Insert.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Copy Data\Update or Insert.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Copy Data\Update or Insert.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Copy Data\Update or Insert.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Copy Data\Update or Insert.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\Update or Insert.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Update or Insert.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\Update or Insert.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Update or Insert.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Updated Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Updated Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountUpdate</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Updated Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Updated Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Updated Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Updated Rows - AR DW"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Executes an SQL command for each row in a dataset."
+              name="Updated Rows - AR DW"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [AMR_AR].[ANC].[BaseProcedure]
+   SET 
+       [BaseProcedureName] = ?
+      ,[BaseProcedureDate] = ?
+      ,[CreatedDate] = ?
+      ,[ModifiedDate] = ?
+ WHERE [BaseProcedureCode] = ? AND [FE] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Updated Rows - AR DW.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AR DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AR DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].Columns[BaseProcedureName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="BaseProcedureName"
+                      externalMetadataColumnId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureName]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].Columns[BaseProcedureDate]"
+                      cachedDataType="dbDate"
+                      cachedName="BaseProcedureDate"
+                      externalMetadataColumnId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].Columns[CreatedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedDate"
+                      externalMetadataColumnId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[CreatedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].Columns[ModifiedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifiedDate"
+                      externalMetadataColumnId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[ModifiedDate]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].Columns[BaseProcedureCode]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="BaseProcedureCode"
+                      externalMetadataColumnId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[BaseProcedureCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].Columns[FE]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="FE"
+                      externalMetadataColumnId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[FE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="wstr"
+                      length="30"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="dbDate"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="dbTimeStamp"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="dbTimeStamp"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="wstr"
+                      length="10"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="wstr"
+                      length="7"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy Data.Paths[Lookup Match Output]"
+              endId="Package\Copy Data\Updated Row Count.Inputs[Row Count Input 1]"
+              name="Lookup Match Output"
+              startId="Package\Copy Data\Update or Insert.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Copy Data.Paths[Lookup No Match Output]"
+              endId="Package\Copy Data\Inserted Row Count.Inputs[Row Count Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\Copy Data\Update or Insert.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Copy Data.Paths[OLE DB Command Error Output]"
+              endId="Package\Copy Data\Update Error Count.Inputs[Row Count Input 1]"
+              name="OLE DB Command Error Output"
+              startId="Package\Copy Data\Updated Rows - AR DW.Outputs[OLE DB Command Error Output]" />
+            <path
+              refId="Package\Copy Data.Paths[OLE DB Destination Error Output]"
+              endId="Package\Copy Data\Insert Error Count.Inputs[Row Count Input 1]"
+              name="OLE DB Destination Error Output"
+              startId="Package\Copy Data\Inserted Rows - AR DW.Outputs[OLE DB Destination Error Output]" />
+            <path
+              refId="Package\Copy Data.Paths[OLE DB Source Output]"
+              endId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 1]"
+              endId="Package\Copy Data\Update or Insert.Inputs[Lookup Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Get Extract count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 11]"
+              endId="Package\Copy Data\Inserted Rows - AR DW.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Inserted Row Count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 12]"
+              endId="Package\Copy Data\Updated Rows - AR DW.Inputs[OLE DB Command Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Updated Row Count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 13]"
+              endId="Package\Copy Data\Update Error Txt.Inputs[Flat File Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Update Error Count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 14]"
+              endId="Package\Copy Data\Insert Error Txt.Inputs[Flat File Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Insert Error Count.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5181AEEF-A8DA-4DEE-9F03-7F8958892AC2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{7535B486-F7B7-4078-AE1C-1871F4056E29}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;insert into &quot; + @[User::AuditTable] + &quot; (&#xA;ParentAuditID,&#xA;PackageName,&#xA;PackageGUID,&#xA;PackageVersionGUID,&#xA;PackageVersionMajor,&#xA;PackageVersionMinor,&#xA;TableName,&#xA;UserName,&#xA;MachineName,&#xA;ExecStartDT,&#xA;PackageType,&#xA;Success)&#xA;VALUES&#xA;(&quot;+ (DT_WSTR,10)@[User::ParentID] + &quot;,'&quot;&#xA;+ (DT_WSTR,50)@[System::PackageName] + &quot;', '&quot;&#xA;+ (DT_WSTR,50)@[System::PackageID] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::VersionGUID] + &quot;',&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMajor]+ &quot;,&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMinor]+ &quot;,'&quot;&#xA;+@[User::TableName]+&quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::UserName] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::MachineName] + &quot;','&quot;&#xA;+(DT_WSTR,50)@[System::StartTime] +&quot;','&quot;&#xA;+ (DT_WSTR,50) @[User::PackageType]&#xA;+ &quot;','N');&#xA;&#xA;select ? = scope_identity()&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLCreateAuditRecord">
+          <DTS:VariableValue
+            DTS:DataType="8">insert into Logs.Dim_Audit (
+ParentAuditID,
+PackageName,
+PackageGUID,
+PackageVersionGUID,
+PackageVersionMajor,
+PackageVersionMinor,
+TableName,
+UserName,
+MachineName,
+ExecStartDT,
+PackageType,
+Success)
+VALUES
+(-1,'INC_ANC_BaseProcedure', '{019EB932-FA44-4F8D-BDAA-C55FA09F1E26}','{A74F88E9-F964-4BC9-BFE4-D683F5F17836}',1,0,'ANC.BaseProcedure','EMSC\sarahsharipova','VASTEADML059','5/12/2025 1:52:44 PM','Incremental Load','N');
+
+select ? = scope_identity()</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1040DC96-832D-4FCE-86C7-E8A0A5648B05}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLCreateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delete empty insert error file"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{1B0E945C-7749-4C66-9C73-6ECEEE8F115A}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delete empty insert error file"
+      DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="User::ErrorFileSourceInsert"
+          TaskIsSourceVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delete empty update error file"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{339C17DF-AFD6-4F2C-ACD6-14AE5B4445E3}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delete empty update error file"
+      DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="User::ErrorFileSourceUpdate"
+          TaskIsSourceVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Initial Table Row Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D18BC4ED-D987-427F-B0A6-5B1E1064CE5F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Initial Table Row Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{4A67F3B9-A355-4FF6-8B12-67E74AF54FA1}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select count(*), convert(varchar(23),max(createddate),121) as createddate, convert(varchar(23),max(modifieddate),121) as modifieddate from &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLGetInitialCount">
+          <DTS:VariableValue
+            DTS:DataType="8">select count(*), convert(varchar(23),max(createddate),121) as createddate, convert(varchar(23),max(modifieddate),121) as modifieddate from ANC.BaseProcedure;</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1040DC96-832D-4FCE-86C7-E8A0A5648B05}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLGetInitialCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCountTableInitial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::MaxCreatedDT" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="2"
+            SQLTask:DtsVariableName="User::MaxModifiedDT" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Rows Loaded Count and MaxDateTime"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2171E4F9-5FBB-486F-A76A-867F6719B360}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Rows Loaded Count and MaxDateTime"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{2B02DB05-CBE7-4778-BF38-A0B74EB9BE05}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select count(*), convert(varchar(23),max(createddate),121) as createddate, convert(varchar(23),max(modifieddate),121) as modifieddate from &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLGetLoadCount">
+          <DTS:VariableValue
+            DTS:DataType="8">select count(*), convert(varchar(23),max(createddate),121) as createddate, convert(varchar(23),max(modifieddate),121) as modifieddate from ANC.BaseProcedure;</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1040DC96-832D-4FCE-86C7-E8A0A5648B05}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLGetLoadCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCountTableFinal" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::MaxCreatedDT" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="2"
+            SQLTask:DtsVariableName="User::MaxModifiedDT" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C1771BC2-F546-43F2-9D57-75517FC98F73}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{7FBABF7A-6003-4A30-A159-94C09F1CEACF}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;update &quot; + @[User::AuditTable] + &quot; set &#xA;ExecEndDT='&quot; + (DT_WSTR,50)GETDATE() + &quot;',&#xA;ExtractRowCount=&quot; + (DT_WSTR,10)@[User::RowCountExtract] + &quot;,&#xA;InsertRowCount=&quot; + (DT_WSTR,10)@[User::RowCountInsert] + &quot;,&#xA;UpdateRowCount=&quot; + (DT_WSTR,10)@[User::RowCountUpdate] + &quot;,&#xA;ErrorRowCount=&quot; + (DT_WSTR,10)@[User::RowCountError] + &quot;,&#xA;TableInitialRowCount=&quot; + (DT_WSTR,10)@[User::RowCountTableInitial]+&quot;,&#xA;TableFinalRowCount=&quot; + (DT_WSTR,10)@[User::RowCountTableFinal]+&quot;,&#xA;TableMaxCreatedDateTime='&quot; + @[User::MaxCreatedDT]+&quot;',&#xA;TableMaxModifiedDateTime='&quot; + @[User::MaxModifiedDT]+&quot;',&#xA;Success='Y'&#xA;where AR_ETL_AuditID=&quot; + (DT_WSTR,50)@[User::AuditID] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLUpdateAuditRecord">
+          <DTS:VariableValue
+            DTS:DataType="8">update Logs.Dim_Audit set 
+ExecEndDT='2025-05-12 13:52:50.620000000',
+ExtractRowCount=0,
+InsertRowCount=0,
+UpdateRowCount=0,
+ErrorRowCount=0,
+TableInitialRowCount=0,
+TableFinalRowCount=0,
+TableMaxCreatedDateTime='',
+TableMaxModifiedDateTime='',
+Success='Y'
+where AR_ETL_AuditID=0;</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1040DC96-832D-4FCE-86C7-E8A0A5648B05}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLUpdateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B85ECBD6-65BC-4634-8D76-F24F0ABEF629}"
+      DTS:From="Package\Get Initial Table Row Count"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Create Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{921A6881-7C50-4C58-AF8C-A7A5C514DB07}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Copy Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{A710733B-30A7-4BD7-9C56-5F7FAB1206EA}"
+      DTS:From="Package\Copy Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Get Rows Loaded Count and MaxDateTime" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{581DF4AA-17C4-4EBE-89D1-548A8A7CCAFB}"
+      DTS:From="Package\Get Rows Loaded Count and MaxDateTime"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{5650C935-1699-4315-936F-D5BB6FE53A33}"
+      DTS:EvalOp="1"
+      DTS:Expression="@[User::RowCountInsertError]==0"
+      DTS:From="Package\Update Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Delete empty insert error file" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{B97B5EC6-6DAB-4179-AE72-1BA7C1FB1C49}"
+      DTS:EvalOp="1"
+      DTS:Expression="@[User::RowCountUpdateError]==0"
+      DTS:From="Package\Update Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Delete empty update error file" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data"
+          TopLeft="149.462264150943,320.367924528302" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Create Audit Record"
+          TopLeft="149.462264150943,238.707547169811" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Delete empty insert error file"
+          TopLeft="72.1415094339623,565.349056603774" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Delete empty update error file"
+          TopLeft="226.783018867925,565.349056603774" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Get Initial Table Row Count"
+          TopLeft="149.462264150943,157.047169811321" />
+        <NodeLayout
+          Size="228,44"
+          Id="Package\Get Rows Loaded Count and MaxDateTime"
+          TopLeft="103.537735849057,402.028301886792" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Update Audit Record"
+          TopLeft="149.462264150943,483.688679245283" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="217.349056603774,200.971698113208">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="217.349056603774,282.632075471698">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="217.349056603774,364.292452830189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="217.349056603774,445.952830188679">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="196.594339622642,527.61320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-56.5660377358491,37.7358490566038"
+              Start="0,0"
+              End="-56.5660377358491,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8679245283019" />
+                  <mssgle:LineSegment
+                    End="-56.5660377358491,18.8679245283019" />
+                  <mssgle:LineSegment
+                    End="-56.5660377358491,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-36.2830188679245,23.8679245283019,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="238.103773584906,527.61320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="56.5660377358491,37.7358490566038"
+              Start="0,0"
+              End="56.5660377358491,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8679245283019" />
+                  <mssgle:LineSegment
+                    End="56.5660377358491,18.8679245283019" />
+                  <mssgle:LineSegment
+                    End="56.5660377358491,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="20.2830188679245,23.8679245283019,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Instructions:&#xA;&#xA;1. Change TableName Variable&#xA;2. In Copy Data:&#xA;  a. In Update or Insert, change the table&#xA;  b. In Updated Rows, create a new update command and mapping&#xA;  c. Delete the Insert Error Records and Update Error Records sources and recreate&#xA;      them using the ErrorFileSource expression as the connection string expression&#xA;"
+          ParentId="Package"
+          Size="446,146"
+          Id="c4439ffe-b9a9-4bb5-a984-2d2da3a0f385"
+          TopLeft="5.5,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[Ancillary Tables]">
+    <DataSourceID>EMSCDWH CTRL</DataSourceID>
+  </ConnectionManager>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AR DW]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

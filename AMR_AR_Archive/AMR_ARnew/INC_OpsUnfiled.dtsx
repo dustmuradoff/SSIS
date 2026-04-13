@@ -1,0 +1,1442 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/8/2013 4:42:46 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{5D285F1E-CD04-4BF7-A1F2-1CE5E55AC76B}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="INC_OpsUnfiled"
+  DTS:PackageType="5"
+  DTS:VersionBuild="125"
+  DTS:VersionGUID="{86832A8B-DDE7-4F7B-9B2E-300DA5D9FE70}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AR DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CF6D94F3-D94E-4035-8889-45995EF1C3E5}"
+      DTS:ObjectName="AR DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Error File]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{3D8C60F4-FEB2-42B4-9FCD-112422510F1C}"
+      DTS:ObjectName="Error File">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::ErrorFileSource]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\dbo.OpsUnfiledClaimsGrouping_Dim_Full_2025-05-12_135247.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ID"
+              DTS:DTSID="{6DD04C77-6EDE-4EBF-80CF-14BC7E47CABB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="COLP"
+              DTS:DTSID="{9C4A9DA8-2A1E-4EFC-A7DA-F29F6FD4D4FC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Collection Plan Group"
+              DTS:DTSID="{6FE5F324-E901-42C2-9262-4836CC6D6DAA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PBS Center"
+              DTS:DTSID="{A6F56000-1CD1-4D08-BA5C-6F8FFAABA807}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Group-PBS Center"
+              DTS:DTSID="{386BE6A0-A396-48F3-9E0E-DB6DC923A6E7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{5FF06418-1F8D-4AFC-BFB1-5A5BFFC1125D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{64CF0735-1FFC-4489-B8B8-F4DDA3BD6D53}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{55016F08-F621-4238-B4C6-AE4192BBD64B}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source=\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Dimension Data\Ops Unfiled Groupings.xls;Extended Properties=&quot;EXCEL 8.0;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="AuditID"
+      DTS:ConfigurationVariable="\Package.Variables[User::ParentID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{00F67A44-8A32-4DAB-9368-34BCEAEDB2E4}"
+      DTS:ObjectName="SetParentID" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F1C92C3A-BAAF-42F8-9C6C-A841D455EAD5}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C2BD2A5C-80A2-45DD-A04F-88D06ACF9FC2}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditTable">
+      <DTS:VariableValue
+        DTS:DataType="8">Logs.Dim_Audit</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EE9DB492-0F84-4A13-9C67-CCA66BC5A65C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AC18B064-9143-4E08-ACA0-D1EE7B714A60}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="REPLACE(REPLACE(REPLACE(REPLACE(@[User::ErrorFilePath] +  @[User::TableName] + &quot;_Full_&quot; + (DT_WSTR,50) (DT_DBTIMESTAMP) @[System::StartTime] + &quot;.txt&quot;,,&quot;:&quot;,&quot;&quot;),&quot;[&quot;,&quot;&quot;),&quot;]&quot;,&quot;&quot;),&quot; &quot;,&quot;_&quot;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFileSource">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\dbo.OpsUnfiledClaimsGrouping_Dim_Full_2025-05-12_135247.txt</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0AB198EC-CF2E-49E4-927B-F192DA05DC09}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxCreatedDT">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D9170017-89B5-4BA3-BFDC-D6A4DC4E564A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxModifiedDT">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C7956015-6DB2-483A-AF5C-E3C091913FC9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PackageType">
+      <DTS:VariableValue
+        DTS:DataType="8">Full Load</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F25E566F-5CBF-4006-BEE6-9B244A074BD9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ParentID">
+      <DTS:VariableValue
+        DTS:DataType="3">-1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8A00E00B-BD3A-4C69-9786-A3FFCB17B71D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7D60CE4A-194F-4321-AD79-8F558AB4E14A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountExtract">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F89BD85E-2367-4291-A91C-B1502E5C399D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountInsert">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{40CD4D96-4565-4BE1-833D-23B3722E6A40}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountTableInitial">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CECB98BB-FA8A-47E9-B363-2B89C3FC2BED}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountUpdate">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5DD24E3B-D823-4389-B585-4F9DDE5EE569}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">[dbo].[OpsUnfiledClaimsGrouping_Dim]</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{16BA34A8-4725-444B-A83E-E8F9433AA470}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy Data\AR DW"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="AR DW"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable">User::TableName</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">4</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\AR DW.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AR DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AR DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Collection Plan Group]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Collection Plan Group"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Collection Plan Group]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Collection Plan Group]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[PBS Center]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PBS Center"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[PBS Center]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[PBS Center]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Group-PBS Center]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Group-PBS Center"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Group-PBS Center]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Group-PBS Center]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[COLP]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="COLP"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Collection Plan]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[COLP]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[ID]"
+                      cachedDataType="r8"
+                      cachedName="ID"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[OpsUnfiledClaimsGroupingDim_PK]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[ID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Collection Plan]"
+                      dataType="wstr"
+                      length="255"
+                      name="Collection Plan" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Collection Plan Group]"
+                      dataType="wstr"
+                      length="255"
+                      name="Collection Plan Group" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      name="PBS Center" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Group-PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      name="Group-PBS Center" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[OpsUnfiledClaimsGroupingDim_PK]"
+                      dataType="i4"
+                      name="OpsUnfiledClaimsGroupingDim_PK" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Error File"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Error File"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Error File.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Error File]"
+                  connectionManagerRefId="Package.ConnectionManagers[Error File]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[ID]"
+                      cachedDataType="r8"
+                      cachedName="ID"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ID]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[ID]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[COLP]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="COLP"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[COLP]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[COLP]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Collection Plan Group]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Collection Plan Group"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Collection Plan Group]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Collection Plan Group]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[PBS Center]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PBS Center"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[PBS Center]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[PBS Center]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Group-PBS Center]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Group-PBS Center"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Group-PBS Center]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Group-PBS Center]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ID]"
+                      dataType="r8"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[COLP]"
+                      dataType="wstr"
+                      length="255"
+                      name="COLP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Collection Plan Group]"
+                      dataType="wstr"
+                      length="255"
+                      name="Collection Plan Group" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      name="PBS Center" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Group-PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      name="Group-PBS Center" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Get Error Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Get Error Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountError</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Get Error Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Get Error Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Get Error Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Get Extract count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Get Extract count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountExtract</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Get Extract count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Ops Unfiled Excel File"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Ops Unfiled Excel File"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">'AMR Ops Unfiled$'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Ops Unfiled Excel File.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[ID]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[ID]"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[ID]"
+                      name="ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[COLP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[COLP]"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[COLP]"
+                      name="COLP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Collection Plan Group]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[Collection Plan Group]"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Collection Plan Group]"
+                      name="Collection Plan Group"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[PBS Center]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[PBS Center]"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[PBS Center]"
+                      name="PBS Center"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Group-PBS Center]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[Group-PBS Center]"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].Columns[Group-PBS Center]"
+                      name="Group-PBS Center"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[ID]"
+                      dataType="r8"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[COLP]"
+                      dataType="wstr"
+                      length="255"
+                      name="COLP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[Collection Plan Group]"
+                      dataType="wstr"
+                      length="255"
+                      name="Collection Plan Group" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      name="PBS Center" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output].ExternalColumns[Group-PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      name="Group-PBS Center" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[ID]"
+                      dataType="r8"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[ID]"
+                      name="ID" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[COLP]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[COLP]"
+                      name="COLP" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[Collection Plan Group]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[Collection Plan Group]"
+                      name="Collection Plan Group" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[PBS Center]"
+                      name="PBS Center" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[Group-PBS Center]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[Group-PBS Center]"
+                      name="Group-PBS Center" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy Data.Paths[Excel Source Output]"
+              endId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]"
+              name="Excel Source Output"
+              startId="Package\Copy Data\Ops Unfiled Excel File.Outputs[Excel Source Output]" />
+            <path
+              refId="Package\Copy Data.Paths[OLE DB Destination Error Output]"
+              endId="Package\Copy Data\Get Error Count.Inputs[Row Count Input 1]"
+              name="OLE DB Destination Error Output"
+              startId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 1]"
+              endId="Package\Copy Data\Error File.Inputs[Flat File Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Get Error Count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 11]"
+              endId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Get Extract count.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{AB1C0EB9-690F-4144-B617-94B4C528628D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{3FCA080A-461D-4E19-AEBD-8A8A0B70ECDD}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;insert into &quot; + @[User::AuditTable] + &quot; (&#xA;ParentAuditID,&#xA;PackageName,&#xA;PackageGUID,&#xA;PackageVersionGUID,&#xA;PackageVersionMajor,&#xA;PackageVersionMinor,&#xA;TableName,&#xA;UserName,&#xA;MachineName,&#xA;ExecStartDT,&#xA;PackageType,&#xA;Success)&#xA;VALUES&#xA;(&quot;+ (DT_WSTR,10)@[User::ParentID] + &quot;,'&quot;&#xA;+ (DT_WSTR,50)@[System::PackageName] + &quot;', '&quot;&#xA;+ (DT_WSTR,50)@[System::PackageID] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::VersionGUID] + &quot;',&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMajor]+ &quot;,&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMinor]+ &quot;,'&quot;&#xA;+@[User::TableName]+&quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::UserName] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::MachineName] + &quot;','&quot;&#xA;+(DT_WSTR,50)@[System::StartTime] +&quot;','&quot;&#xA;+ (DT_WSTR,50) @[User::PackageType]&#xA;+ &quot;','N');&#xA;&#xA;select ? = scope_identity()&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLCreateAuditRecord">
+          <DTS:VariableValue
+            DTS:DataType="8">insert into Logs.Dim_Audit (
+ParentAuditID,
+PackageName,
+PackageGUID,
+PackageVersionGUID,
+PackageVersionMajor,
+PackageVersionMinor,
+TableName,
+UserName,
+MachineName,
+ExecStartDT,
+PackageType,
+Success)
+VALUES
+(-1,'INC_OpsUnfiled', '{5D285F1E-CD04-4BF7-A1F2-1CE5E55AC76B}','{86832A8B-DDE7-4F7B-9B2E-300DA5D9FE70}',1,0,'[dbo].[OpsUnfiledClaimsGrouping_Dim]','EMSC\sarahsharipova','VASTEADML059','5/12/2025 1:52:47 PM','Full Load','N');
+
+select ? = scope_identity()</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF6D94F3-D94E-4035-8889-45995EF1C3E5}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLCreateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delete error file if no errors"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{26A1881A-54F5-43C8-8278-D947FF341078}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delete error file if no errors"
+      DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="User::ErrorFileSource"
+          TaskIsSourceVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Initial Table Row Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1A8CC9F4-3643-4A4F-A100-DDC747E46465}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Initial Table Row Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{2A2B3F37-28FC-4DB7-A84B-10C3BD04128F}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select count(*) from &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLGetInitialCount">
+          <DTS:VariableValue
+            DTS:DataType="8">select count(*) from [dbo].[OpsUnfiledClaimsGrouping_Dim];</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF6D94F3-D94E-4035-8889-45995EF1C3E5}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLGetInitialCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCountTableInitial" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Rows Loaded Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{311B6B83-3C23-4B78-89DC-2BD159C3D5D8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Rows Loaded Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{0D22355A-FBA6-48C0-A71F-AB65B4252971}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select count(*) from &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLGetLoadCount">
+          <DTS:VariableValue
+            DTS:DataType="8">select count(*) from [dbo].[OpsUnfiledClaimsGrouping_Dim];</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF6D94F3-D94E-4035-8889-45995EF1C3E5}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLGetLoadCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCountInsert" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate ANC Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C87AB1E9-C52A-4CE1-BA99-BB91188FF3A9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate ANC Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{FE36E043-33D7-404D-AA9C-87DB7C35D299}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;truncate table &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLTruncate">
+          <DTS:VariableValue
+            DTS:DataType="8">truncate table [dbo].[OpsUnfiledClaimsGrouping_Dim];</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF6D94F3-D94E-4035-8889-45995EF1C3E5}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLTruncate" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BF538451-03A0-4671-9F4A-2C1042627C9E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{72D1ADDA-DC5E-45EC-A8C8-A71EB209327D}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;update &quot; + @[User::AuditTable] + &quot; set &#xA;ExecEndDT='&quot; + (DT_WSTR,50)GETDATE() + &quot;',&#xA;ExtractRowCount=&quot; + (DT_WSTR,10)@[User::RowCountExtract] + &quot;,&#xA;InsertRowCount=&quot; + (DT_WSTR,10)@[User::RowCountInsert] + &quot;,&#xA;ErrorRowCount=&quot; + (DT_WSTR,10)@[User::RowCountError] + &quot;,&#xA;TableInitialRowCount='&quot; + (DT_WSTR,10)@[User::RowCountTableInitial]+&quot;',&#xA;TableFinalRowCount=&quot; + (DT_WSTR,10)@[User::RowCountInsert]+&quot;,&#xA;TableMaxCreatedDateTime='&quot; + @[User::MaxCreatedDT]+&quot;',&#xA;TableMaxModifiedDateTime='&quot; + @[User::MaxModifiedDT]+&quot;',&#xA;Success='Y'&#xA;where AR_ETL_AuditID=&quot; + (DT_WSTR,50)@[User::AuditID] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLUpdateAuditRecord">
+          <DTS:VariableValue
+            DTS:DataType="8">update Logs.Dim_Audit set 
+ExecEndDT='2025-05-12 13:52:50.999000000',
+ExtractRowCount=0,
+InsertRowCount=0,
+ErrorRowCount=0,
+TableInitialRowCount='0',
+TableFinalRowCount=0,
+TableMaxCreatedDateTime='',
+TableMaxModifiedDateTime='',
+Success='Y'
+where AR_ETL_AuditID=0;</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF6D94F3-D94E-4035-8889-45995EF1C3E5}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLUpdateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CA76F4E1-475B-484C-B74D-9630CE98ADDC}"
+      DTS:From="Package\Truncate ANC Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Create Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{EAFBD0A6-7703-4DD6-B40B-C995C78F2938}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Copy Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{5C5CEEE5-2B16-4260-8AB4-58CED1887599}"
+      DTS:From="Package\Copy Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Get Rows Loaded Count" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{18ED423C-9E2C-4BBC-A0B6-8300BC38A18C}"
+      DTS:From="Package\Get Rows Loaded Count"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{ABE89594-45A9-4666-82E2-B1AEE915BB1B}"
+      DTS:From="Package\Get Initial Table Row Count"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Truncate ANC Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{343B037A-B6B3-48A1-BB57-6CBC8F0D49F7}"
+      DTS:EvalOp="1"
+      DTS:Expression="@[RowCountError]==0"
+      DTS:From="Package\Update Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Delete error file if no errors" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data"
+          TopLeft="56.4056603773585,250.481132075472" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Create Audit Record"
+          TopLeft="56.4056603773585,168.820754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Delete error file if no errors"
+          TopLeft="51.4245283018868,488.254716981132" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Get Initial Table Row Count"
+          TopLeft="56.4056603773585,5.5" />
+        <NodeLayout
+          Size="228,44"
+          Id="Package\Get Rows Loaded Count"
+          TopLeft="5.5,324.933962264151" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Truncate ANC Table"
+          TopLeft="56.4056603773585,87.1603773584906" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Update Audit Record"
+          TopLeft="51.4245283018868,406.594339622642" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="124.292452830189,131.084905660377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="124.292452830189,212.745283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566037"
+              Start="0,0"
+              End="0,30.2358490566037">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566037" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="124.292452830189,294.405660377359">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-4.98113207547169,30.5283018867925"
+              Start="0,0"
+              End="-4.98113207547169,23.0283018867925">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.2830188679245" />
+                  <mssgle:LineSegment
+                    End="-4.98113207547169,15.2830188679245" />
+                  <mssgle:LineSegment
+                    End="-4.98113207547169,23.0283018867925" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="119.311320754717,368.858490566038">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="124.292452830189,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="119.311320754717,450.518867924528">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,7.1179245283019,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Instructions:&#xA;&#xA;1. Change TableName Variable&#xA;2. Change Source table&#xA;3. In Copy Data:&#xA;  a. Fix column refs&#xA;  b. Delete the Insert Error Records and Update Error Records sources and recreate&#xA;      them using the ErrorFileSource expression as the connection string expression (^ delim)&#xA;  c. Fix column mappings for error file"
+          ParentId="Package"
+          Size="465,160"
+          Id="88b2c3cf-d310-41a4-9038-ae25c5a4c942"
+          TopLeft="224.179245283019,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AR DW]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+  <TaskHost
+    design-time-name="Package\Copy Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="153,42"
+          Id="Package\Copy Data\Get Error Count"
+          TopLeft="19,311.5" />
+        <NodeLayout
+          Size="122,42"
+          Id="Package\Copy Data\Error File"
+          TopLeft="34.5,413.5" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Copy Data\Ops Unfiled Excel File"
+          TopLeft="20,12" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Copy Data\Get Extract count"
+          TopLeft="15,107.5" />
+        <NodeLayout
+          Size="112,42"
+          Id="Package\Copy Data\AR DW"
+          TopLeft="39.5,209.5" />
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[Row Count Output 11]"
+          TopLeft="95.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[Row Count Output 1]"
+          TopLeft="95.5,353.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[OLE DB Destination Error Output]"
+          TopLeft="95.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-73.20890625,20.533203125,146.4178125,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[Excel Source Output]"
+          TopLeft="110,54">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-14.5,53.5"
+              Start="0,0"
+              End="-14.5,46">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.75"
+                    Point2="0,26.75"
+                    Point3="-4,26.75" />
+                  <mssgle:LineSegment
+                    End="-10.5,26.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-10.5,26.75"
+                    Point2="-14.5,26.75"
+                    Point3="-14.5,30.75" />
+                  <mssgle:LineSegment
+                    End="-14.5,46" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy Data\Ops Unfiled Excel File">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

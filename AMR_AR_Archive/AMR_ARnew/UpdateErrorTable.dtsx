@@ -1,0 +1,536 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2013 11:46:46 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{C892C0AE-11BB-4EE8-9C40-E967E3E4A2C8}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="UpdateErrorTable"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{5164B63B-2F40-4E42-A6F5-6372907721D0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AR DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{08533908-EA6A-4FDA-B889-F8A140D9E919}"
+      DTS:ObjectName="AR DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6D622EDF-2A47-45AF-8A48-A5EC533E7EB4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorTypeID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F13D77C8-3850-493F-98C9-6C98C9ACA00E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorTypeRS">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8A067C1B-226B-4FF1-B641-E9748C176C2A}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select [AR_Staging_ID], &quot; +(DT_WSTR,4)@[User::ErrorTypeID] +&quot; from Staging.AR_Extract_Errors where &quot; + @[User::WhereString]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQLInsert">
+      <DTS:VariableValue
+        DTS:DataType="8">insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)
+select [AR_Staging_ID], 0 from Staging.AR_Extract_Errors where </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0143A3D3-10A1-4E14-9C40-4281BB2C0946}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WhereString">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Add Non-Staging Errors"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5F4E0A50-DE53-455A-813E-894B15B85237}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Add Non-Staging Errors"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{08533908-EA6A-4FDA-B889-F8A140D9E919}"
+          SQLTask:SqlStatementSource="--LOB Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;dbo.Business_Dim anc ON ar.LOB = anc.LineOfBusinessCode&#xA;where &#xA;&#x9;anc.LineOfBusinessName is null and ar.lob is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 29&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;dbo.Business_Dim anc ON ar.LOB = anc.LineOfBusinessCode&#xA;where &#xA;&#x9;anc.LineOfBusinessName is null and ar.lob is not null&#xA;&#xA;&#xA;--PBT Insurance Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.InsuranceClass anc ON ar.pbt = anc.InsuranceClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.InsuranceClassName is null and ar.pbt is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 30&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.InsuranceClass anc ON ar.pbt = anc.InsuranceClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.InsuranceClassName is null and ar.pbt is not null&#xA;&#x9;&#xA;&#x9;&#xA;--PBT Financial Class Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.FinancialClass anc ON ar.[PBT Fin Class] = anc.FinancialClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.FinancialClassName is null and ar.[PBT Fin Class] is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 31&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.FinancialClass anc ON ar.[PBT Fin Class] = anc.FinancialClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.FinancialClassName is null and ar.[PBT Fin Class] is not null&#xA;&#x9;&#xA;&#x9;&#xA;--CBT Insurance Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.InsuranceClass anc ON ar.CBT = anc.InsuranceClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.InsuranceClassName is null and ar.CBT is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 32&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.InsuranceClass anc ON ar.CBT = anc.InsuranceClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.InsuranceClassName is null and ar.CBT is not null&#xA;&#x9;&#xA;&#x9;&#xA;--CBT Financial Class Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.FinancialClass anc ON ar.[CBT Fin Class] = anc.FinancialClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.FinancialClassName is null and ar.[CBT Fin Class] is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 33&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.FinancialClass anc ON ar.[CBT Fin Class] = anc.FinancialClassCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.FinancialClassName is null and ar.[CBT Fin Class] is not null&#xA;&#x9;&#xA;&#x9;&#xA;--Coll Plan Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.CollectionPlan anc ON ar.[Coll Plan Code] = anc.CollectionPlanCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.CollectionPlanName is null and ar.[Coll Plan Code] is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 34&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.CollectionPlan anc ON ar.[Coll Plan Code] = anc.CollectionPlanCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.CollectionPlanName is null and ar.[Coll Plan Code] is not null&#xA;&#x9;&#x9;&#xA;--Caller Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.Caller anc ON ar.[Caller Code] = anc.CallerCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.CallerName is null and ar.[Caller Code] is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 35&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.Caller anc ON ar.[Caller Code] = anc.CallerCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.CallerName is null and ar.[Caller Code] is not null&#xA;&#x9;&#xA;--BaseProcedure Name&#xA;insert into Staging.AR_Extract_Errors&#xA;select &#xA;&#x9;AR.*&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.BaseProcedure anc ON ar.[Base Proc] = anc.BaseProcedureCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.BaseProcedureName is null and ar.[Base Proc] is not null&#xA;&#x9;AND AR.AR_Staging_ID NOT IN (SELECT AR_Extract_Errors.AR_Staging_ID FROM Staging.AR_Extract_Errors)&#xA;&#x9;&#xA;insert into [Staging].[Error_Trips_and_Types] (Staging_ID,Error_Type)&#xA;select &#xA;&#x9;AR.AR_Staging_ID, 36&#xA;from&#xA;&#x9;Staging.AR_Extract ar&#xA;left join &#xA;&#x9;ANC.BaseProcedure anc ON ar.[Base Proc] = anc.BaseProcedureCode and AR.FE=anc.FE&#xA;where &#xA;&#x9;anc.BaseProcedureName is null and ar.[Base Proc] is not null" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{3E58B59B-9D61-4A48-8EB2-A498AC2B5512}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Staging].[ErrorTypes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from staging.errortypes where stagingerror='Y'</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AR DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AR DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Error_Type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Error_Type]"
+                      length="255"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Error_Type]"
+                      name="Error_Type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Error_Type_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Error_Type_ID]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Error_Type_ID]"
+                      name="Error_Type_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[StagingError]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StagingError]"
+                      length="50"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[StagingError]"
+                      name="StagingError"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Error_Type_ID]"
+                      dataType="i4"
+                      name="Error_Type_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Error_Type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Error_Type" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StagingError]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="StagingError" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Error_Type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Error_Type]"
+                      name="Error_Type" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StagingError]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StagingError]"
+                      name="StagingError" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Error_Type_ID]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Error_Type_ID]"
+                      name="Error_Type_ID" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\Recordset Destination"
+              componentClassID="Microsoft.RecordsetDestination"
+              contactInfo="Recordset Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates and populates an in-memory ADO recordset."
+              name="Recordset Destination">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the recordset."
+                  name="VariableName">User::ErrorTypeRS</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Recordset Destination.Inputs[Recordset Destination Input]"
+                  hasSideEffects="true"
+                  name="Recordset Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Recordset Destination.Inputs[Recordset Destination Input].Columns[Error_Type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Error_Type"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Error_Type]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Recordset Destination.Inputs[Recordset Destination Input].Columns[Error_Type_ID]"
+                      cachedDataType="i4"
+                      cachedName="Error_Type_ID"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Error_Type_ID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[OLE DB Source Output]"
+              endId="Package\Data Flow Task\Recordset Destination.Inputs[Recordset Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7ED06E46-2CBC-4CCA-939C-DD0BEA656462}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{08533908-EA6A-4FDA-B889-F8A140D9E919}"
+          SQLTask:SqlStatementSource="truncate table Staging.AR_Extract_Errors;&#xA;INSERT INTO AMR_AR.Staging.AR_Extract_Errors&#xA;SELECT *&#xA;  FROM [AMR_AR].[Staging].[AR_Extract]&#xA;  WHERE &#xA;&#x9;[Payment] &gt; 0 OR&#xA;&#x9;[Trip Number] IS NULL OR &#xA;&#x9;[Date Of Service] IS NULL OR&#xA;&#x9;[Date Of Service] &gt; GETDATE() OR&#xA;&#x9;[Date Of Birth] &gt; GETDATE() OR&#xA;&#x9;[Date Of Birth] &lt; '1/1/1899' OR&#xA;&#x9;[Charge] &lt; 0 OR [Charge] &gt; 20000 OR&#xA;&#x9;[Disall] &gt; 0 OR&#xA;&#x9;[Other Disall] &gt; 0 OR&#xA;&#x9;[Write Off] &gt; 0 OR&#xA;&#x9;[Est Cont] &lt; 0 OR&#xA;&#x9;[CHG Mile] &lt; 0 OR [CHG Mile] &gt; 2000 OR&#xA;&#x9;[PBS Center] IS NULL OR&#xA;&#x9;[FE] IS NULL OR&#xA;&#x9;[DIV] IS NULL OR&#xA;&#x9;[LOB] IS NULL OR&#xA;&#x9;[BU] IS NULL OR&#xA;&#x9;[Bill As TOB] IS NULL OR&#xA;&#x9;[Emergency] IS NULL OR&#xA;&#x9;[From Code] IS NULL OR&#xA;&#x9;[PBT] IS NULL OR&#xA;&#x9;[PBT Fin Class] IS NULL OR&#xA;&#x9;[CBT] IS NULL OR&#xA;&#x9;[CBT Fin Class] IS NULL OR&#xA;&#x9;[Coll Plan Code] IS NULL OR&#xA;&#x9;[Caller Code] IS NULL OR&#xA;&#x9;[HCPC] IS NULL OR&#xA;&#x9;[Base Proc] IS NULL OR&#xA;&#x9;[Acct Stat] IS NULL;&#xA;truncate table Staging.Error_Trips_And_Types;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Foreach Loop Container"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{B89BB1CD-2BD2-4A0C-BF1B-A88BFAF8F67E}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Foreach Loop Container">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{04247739-A1C1-435B-A380-313923A724EE}"
+        DTS:ObjectName="{04247739-A1C1-435B-A380-313923A724EE}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::ErrorTypeRS" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Execute SQL Task"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{C13D9091-8710-4821-8A4D-5F7768AEB80B}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{08533908-EA6A-4FDA-B889-F8A140D9E919}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQLInsert" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{3061931A-2CA2-4CFF-AA77-4516A10A53C2}"
+          DTS:ObjectName="{3061931A-2CA2-4CFF-AA77-4516A10A53C2}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::WhereString" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{213A90D0-AA6F-40AF-BFCA-512AA729A352}"
+          DTS:ObjectName="{213A90D0-AA6F-40AF-BFCA-512AA729A352}"
+          DTS:ValueIndex="1"
+          DTS:VariableName="User::ErrorTypeID" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{63760E50-4E30-4CFC-9485-94A2DC966773}"
+      DTS:From="Package\Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Foreach Loop Container" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4FAC3EDC-CDF2-47D5-8787-5EE9FBFFD48B}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Data Flow Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{2FA1EADB-9FCC-4D59-892B-129158AA2439}"
+      DTS:From="Package\Foreach Loop Container"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Add Non-Staging Errors" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Add Non-Staging Errors"
+          TopLeft="254.141509433962,367.160377358491" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Data Flow Task"
+          TopLeft="219.160377358491,5.5" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Execute SQL Task"
+          TopLeft="5.5,25.688679245283" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Execute SQL Task"
+          TopLeft="33.9245283018868,49.8679245283019" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="185.333333333334,176"
+          Size="185.333333333334,220"
+          Id="Package\Foreach Loop Container"
+          TopLeft="220.179245283019,96.1415094339623" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="287.047169811321,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="25.5094339622642,46.7169811320755"
+              Start="0,0"
+              End="25.5094339622642,39.2169811320755">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.3584905660377" />
+                  <mssgle:LineSegment
+                    End="25.5094339622642,23.3584905660377" />
+                  <mssgle:LineSegment
+                    End="25.5094339622642,39.2169811320755" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="141.27358490566,47.6509433962264">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="77.8867924528302,-20.188679245283"
+              Start="0,0"
+              End="70.3867924528302,-20.188679245283">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38.9433962264151,0" />
+                  <mssgle:LineSegment
+                    End="38.9433962264151,-20.188679245283" />
+                  <mssgle:LineSegment
+                    End="70.3867924528302,-20.188679245283" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="312.556603773585,315.801886792453">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="9.47169811320754,51.3584905660377"
+              Start="0,0"
+              End="9.47169811320754,43.8584905660377">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6603773584906" />
+                  <mssgle:LineSegment
+                    End="9.47169811320754,25.6603773584906" />
+                  <mssgle:LineSegment
+                    End="9.47169811320754,43.8584905660377" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AR DW]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

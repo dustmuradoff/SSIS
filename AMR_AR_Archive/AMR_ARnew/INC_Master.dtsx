@@ -1,0 +1,2139 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/29/2013 4:23:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{3F4F8220-9552-4FFD-A8AB-C242EFA5BAE7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="INC_Master"
+  DTS:PackageType="5"
+  DTS:VersionBuild="147"
+  DTS:VersionGUID="{6E278C7E-4627-4A36-B5C1-F202F2CDE868}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AR DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A04CF0A9-EAB2-45B7-9F4F-848475FBEF90}"
+      DTS:ObjectName="AR DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[EMSC SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:DTSID="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+      DTS:ObjectName="EMSC SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=smtp.emsc.net;UseWindowsAuthentication=False;EnableSsl=False;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="AR DW"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{8F6C27C1-8A20-4690-BF91-02604BD6706D}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EA5A6DA1-C419-4DA1-A9FE-4A1A41B40F8E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EmailTo">
+      <DTS:VariableValue
+        DTS:DataType="8">Raghvendra.Singh@gmr.net</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C01C33BD-B33D-4C8E-AF71-902649E83867}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ProcessingGroups_PK] == -1? &#xA;&quot;The AR load process was executed as a partial ad-hoc process and completed successfully. Please check the AR Load Summary report to determine if the summary totals match.&quot;&#xA;:&#xA;&#xA;&#xA;@[User::InvalidCount]==0   ?&#xA;&quot;The AR load process has completed successfully and the summary totals match.&quot;&#xA;&#xA;:&#xA;&#xA;&quot;The AR load process has completed, but the load summary counts do not match.  Please view the processing totals log for more details.&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ExtractStagingEmail">
+      <DTS:VariableValue
+        DTS:DataType="8">The AR load process was executed as a partial ad-hoc process and completed successfully. Please check the AR Load Summary report to determine if the summary totals match.</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{102C8A2B-1B66-4E4A-BC5E-3395EB9242FA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="InvalidCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7C9A807B-9CF4-412F-B59A-39880D9FAF26}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ProcessingGroups_PK">
+      <DTS:VariableValue
+        DTS:DataType="3">-1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AC2F839D-D54C-4720-94A1-6898C0A5807B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ProcessType">
+      <DTS:VariableValue
+        DTS:DataType="8">Incremental</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{252E636C-2F76-4160-A18C-3883E0EE49C7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunArchives">
+      <DTS:VariableValue
+        DTS:DataType="8">Yes</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{28D6E743-6158-49ED-AAF6-658A85192BDF}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;&#xA;select count(*) from&#xA;(SELECT [newtype], [FileName], [Date Report Run], COUNT(*) as thecount from&#xA;(&#xA;select &#xA;      &#xA;      [ProcessType]&#xA;      , CASE [TotalType]&#xA;&#x9;&#x9;WHEN 'Extract Footer' THEN 'PRE'&#xA;&#x9;&#x9;WHEN 'Staging -- Pre Zero Bal Deletion' THEN 'PRE'&#xA;&#x9;&#x9;ELSE 'POST'&#xA;&#x9;&#x9;end as newType&#xA;      &#xA;      &#xA;      ,[Trip Count]&#xA;      ,[Charge]&#xA;      ,[Payment]&#xA;      ,[Disall]&#xA;      ,[Other Disall]&#xA;      ,[Write Off]&#xA;      ,[Est Cont]&#xA;      ,[Adjustment]&#xA;      ,[Net Bal]&#xA;      ,[Date Report Run]&#xA;      ,[FileName]&#xA;      &#xA;  FROM [AMR_AR].[Logs].[ProcessingTotals]&#xA;  where ProcessingGroups_PK= &quot; + (DT_WSTR,30)@[User::ProcessingGroups_PK] +&#xA;&#xA;&quot;&#xA;  ) as LogFile&#xA;  group by     &#xA;      [ProcessType]&#xA;      ,newtype&#xA;      ,[Trip Count]&#xA;      ,[Charge]&#xA;      ,[Payment]&#xA;      ,[Disall]&#xA;      ,[Other Disall]&#xA;      ,[Write Off]&#xA;      ,[Est Cont]&#xA;      ,[Adjustment]&#xA;      ,[Net Bal]&#xA;      ,[Date Report Run]&#xA;      ,[FileName]&#xA;&#x9;&#xA;  ) as final where final.thecount&lt;&gt;2&#xA;&quot;&#xA; "
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SelectInvalidCount">
+      <DTS:VariableValue
+        DTS:DataType="8">
+select count(*) from
+(SELECT [newtype], [FileName], [Date Report Run], COUNT(*) as thecount from
+(
+select 
+      
+      [ProcessType]
+      , CASE [TotalType]
+		WHEN 'Extract Footer' THEN 'PRE'
+		WHEN 'Staging -- Pre Zero Bal Deletion' THEN 'PRE'
+		ELSE 'POST'
+		end as newType
+      
+      
+      ,[Trip Count]
+      ,[Charge]
+      ,[Payment]
+      ,[Disall]
+      ,[Other Disall]
+      ,[Write Off]
+      ,[Est Cont]
+      ,[Adjustment]
+      ,[Net Bal]
+      ,[Date Report Run]
+      ,[FileName]
+      
+  FROM [AMR_AR].[Logs].[ProcessingTotals]
+  where ProcessingGroups_PK= -1
+  ) as LogFile
+  group by     
+      [ProcessType]
+      ,newtype
+      ,[Trip Count]
+      ,[Charge]
+      ,[Payment]
+      ,[Disall]
+      ,[Other Disall]
+      ,[Write Off]
+      ,[Est Cont]
+      ,[Adjustment]
+      ,[Net Bal]
+      ,[Date Report Run]
+      ,[FileName]
+	
+  ) as final where final.thecount&lt;&gt;2
+</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F08E4859-6AA5-4179-B414-B81BEF30D742}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ProcessingGroups_PK] != -1 ?&#xA;&#xA;&quot;update Logs.ProcessingGroups SET EndTime=GETDATE() WHERE ProcessingGroups_PK=&quot; + (DT_WSTR,50)@[User::ProcessingGroups_PK]&#xA;&#xA;:&#xA;&#xA;&quot;select 1 as no_record&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="UpdateProcessingRecord">
+      <DTS:VariableValue
+        DTS:DataType="8">select 1 as no_record</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">3,7,OnError,13,OnInformation,9,OnWarning</DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnInformation"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnTaskFailed"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnWarning"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{8F6C27C1-8A20-4690-BF91-02604BD6706D}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\00 INC Copy New Files"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{525783FB-9255-48D7-B35F-AE873287D6F4}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="00 INC Copy New Files"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="1">
+        <DTS:Property
+          DTS:DataType="8"
+          DTS:Name="EventFilter">12,7,OnError,19,OnExecStatusChanged,13,OnInformation,13,OnPostExecute,14,OnPostValidate,12,OnPreExecute,13,OnPreValidate,10,OnProgress,13,OnQueryCancel,12,OnTaskFailed,22,OnVariableValueChanged,9,OnWarning</DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnError"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnExecStatusChanged"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnInformation"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPostExecute"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPostValidate"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPreExecute"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnPreValidate"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnProgress"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnQueryCancel"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnTaskFailed"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnVariableValueChanged"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+        <DTS:Property
+          DTS:EventName="OnWarning"
+          DTS:Name="ColumnFilter">
+          <DTS:Property
+            DTS:Name="Computer">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="Operator">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceName">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="SourceID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="ExecutionID">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="MessageText">-1</DTS:Property>
+          <DTS:Property
+            DTS:Name="DataBytes">-1</DTS:Property>
+        </DTS:Property>
+      </DTS:LoggingOptions>
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>00-INC_Copy_Only.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\01-INC Dims"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Load ancillary dimensions"
+      DTS:DTSID="{8FCD0A92-543A-466B-A92E-B57B06FD94E2}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="01-INC Dims"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01-INC_Dims One at a Time.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\02-INC Extract to Staging"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Load the extract file into the staging table"
+      DTS:DTSID="{0F57185D-954F-41C4-94B2-4B3B1D9D3CFB}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="02-INC Extract to Staging"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02-INC_Extract_to_Staging.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\03-INIT Load Trip Dims"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Load trip/junk dims"
+      DTS:DTSID="{BDC50BF5-04E1-4176-B2B4-CBBCF72D0B03}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="03-INIT Load Trip Dims"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03-INIT_Load_Trip_Dims.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\04-INIT Load AR Fact"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Transform data and load the fact table"
+      DTS:DTSID="{D148B21F-7C15-454D-9179-D03F3A8F0056}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="04-INIT Load AR Fact"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>04-INIT_Load_AR_Fact.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\05-INIT Process Cube"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{A7E3902F-D2F4-4B16-A24B-B58BF162AF9B}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="05-INIT Process Cube"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>05-INIT_Process_Cube.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Archive"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{EADA0BD8-6196-4123-B53F-F98B98651C5F}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Archive"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>AR Fact Archive.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Processing Group"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{530E485C-260A-4A91-8D2A-6D87FA40FEB8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Processing Group"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A04CF0A9-EAB2-45B7-9F4F-848475FBEF90}"
+          SQLTask:SqlStatementSource="insert into Logs.ProcessingGroups (StartTime) VALUES (GETDATE());&#xA;&#xA;select ? = scope_identity()" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ProcessingGroups_PK"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cube Refresh Success"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{CCF40094-DAA4-49BE-8E87-724B2FE79287}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cube Refresh Success"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net;Darrick.Webster@gmr.net;daniel.dyer@integraconnect.com;curtis.obert@integraconnect.com;Jason.Fazzone@integraconnect.com;Gnanavalli.Subramanian@gmr.net"
+          SendMailTask:CC="Mackayla.Cox@integraconnect.com;Jeff.Young@integraconnect.com;Michael.White@integraconnect.com"
+          SendMailTask:Subject="Success -- AR Incremental Load Succeeded -- Cube Refreshed on DDCPSQLSSAS01"
+          SendMailTask:MessageSource="The AR Cube was processed successfully." xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Success"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{0EC9DF3F-F2B6-4CEF-8104-4B9CFA98254B}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Success"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net;Darrick.Webster@gmr.net;daniel.dyer@integraconnect.com;curtis.obert@integraconnect.com;Jason.Fazzone@integraconnect.com"
+          SendMailTask:CC="Mackayla.Cox@integraconnect.com;Jeff.Young@integraconnect.com;Michael.White@integraconnect.com;Randel.Amos@gmr.net;John.Martin2@gmr.net"
+          SendMailTask:Subject="Success -- AR Incremental Load Succeeded -- Data Warehouse Loaded on DDCPSQLREVENUE1"
+          SendMailTask:MessageSourceType="Variable"
+          SendMailTask:MessageSource="User::ExtractStagingEmail" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Validation Result"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C7E25B19-84C9-475E-A9A6-DED970D15321}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Validation Result"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A04CF0A9-EAB2-45B7-9F4F-848475FBEF90}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SelectInvalidCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::InvalidCount" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Ops Archive"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{4A3684D8-3923-4457-B389-94B88C58E405}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Ops Archive"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Ops Unfiled Archive.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{3449D7C7-0C6B-42A5-AEE9-3582BA9FBE42}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="&quot;AMR PBS Reports&quot; &lt;AMRPBSReports@evhc.net&gt;"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing 00-INC_Copy_New_Files.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 1"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{38C52DDF-D6DF-44A3-97EA-1577CF62DBEC}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 1"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing 01-INC_Dims.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 2"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{EAEFEDB2-A9C2-43A9-AE03-87904AC7A993}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 2"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing 02-INC_Extract_to_Staging.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 3"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{32FC154F-E766-422F-8BDE-5390EE67C17B}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 3"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing UpdateErrorTable.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 4"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{CCD55FC7-FE7A-4D70-8446-F7723C1AED3E}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 4"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing 03-INIT_Trip_Dims.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 5"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{F0C8F52A-A14C-4BB3-974B-985222E13241}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 5"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing 04-INIT_Load_AR_Fact.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 6"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{CFB4020B-F509-408D-A7A3-FD1602A9092A}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 6"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="2">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Initial Load Failed"
+          SendMailTask:MessageSource="AR Initial Load failed while executing Ops Unfiled Archive.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 7"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{60D54EFF-FFB3-44CF-A875-74B3A6885390}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 7"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Initial Load Failed"
+          SendMailTask:MessageSource="AR Initial Load failed while executing AR Fact Archive.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Error Email 8"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{F31EA611-D66E-4C00-818B-F5F02B0F8D72}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Error Email 8"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="3">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="Raghvendra.Singh@gmr.net"
+          SendMailTask:CC="AMRPBSReports@evhc.net"
+          SendMailTask:Subject="AR Incremental Load Failed"
+          SendMailTask:MessageSource="AR Incremental Load failed while executing 05-INIT_Process_Cube.dtsx" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Error Table"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{C62551DF-6702-41DC-AC7F-0438BE93FB2C}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Error Table"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>UpdateErrorTable.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Processing Group Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{091C57A4-F381-4710-8EE5-C5A1DC6A54A2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Processing Group Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A04CF0A9-EAB2-45B7-9F4F-848475FBEF90}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::UpdateProcessingRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{6F9A4051-5A30-4002-A36B-C369DA84F8FC}"
+      DTS:From="Package\01-INC Dims"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\02-INC Extract to Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{13BCE0E1-13D8-43DF-8EA2-093F1E475E1C}"
+      DTS:From="Package\02-INC Extract to Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Update Error Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{7B33541B-C3EF-460F-965B-D50835AD5500}"
+      DTS:From="Package\Get Validation Result"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\DW Success" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 11]"
+      DTS:CreationName=""
+      DTS:DTSID="{919F2D92-93AD-4EC7-B55B-91A9A32B168A}"
+      DTS:From="Package\01-INC Dims"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 11"
+      DTS:To="Package\Send Error Email 1"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 12]"
+      DTS:CreationName=""
+      DTS:DTSID="{EA4A2F2A-0FF1-4E83-8318-74FF40DF56EA}"
+      DTS:From="Package\02-INC Extract to Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 12"
+      DTS:To="Package\Send Error Email 2"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 13]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF19C829-31B5-4A5F-9A5C-B65C7DA35538}"
+      DTS:From="Package\Update Error Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 13"
+      DTS:To="Package\Send Error Email 3"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 14]"
+      DTS:CreationName=""
+      DTS:DTSID="{1F5F9B0F-8936-453E-AEED-B3B85848DD9C}"
+      DTS:From="Package\03-INIT Load Trip Dims"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 14"
+      DTS:To="Package\Send Error Email 4"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 15]"
+      DTS:CreationName=""
+      DTS:DTSID="{30E77063-4BBE-474D-8961-BF1641D794A5}"
+      DTS:From="Package\04-INIT Load AR Fact"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 15"
+      DTS:To="Package\Send Error Email 5"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 16]"
+      DTS:CreationName=""
+      DTS:DTSID="{33EAC1BB-ADD3-481A-AEB6-B6E4EC3EE206}"
+      DTS:From="Package\DW Success"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 16"
+      DTS:To="Package\05-INIT Process Cube" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 16 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{95EF46F9-4293-4FA8-A149-DD83A0A3D049}"
+      DTS:From="Package\Ops Archive"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 16 1"
+      DTS:To="Package\Send Error Email 6"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 17]"
+      DTS:CreationName=""
+      DTS:DTSID="{5B7E6CB8-BAF6-4F8D-A8F6-852FE10C4E1B}"
+      DTS:From="Package\Archive"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 17"
+      DTS:To="Package\Send Error Email 7"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 18]"
+      DTS:CreationName=""
+      DTS:DTSID="{D5473620-CCB3-48AF-8FC8-3449CC174200}"
+      DTS:From="Package\05-INIT Process Cube"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 18"
+      DTS:To="Package\Send Error Email 8"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{6E877D50-307C-427A-A7D8-E4E4A3434E18}"
+      DTS:From="Package\03-INIT Load Trip Dims"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\04-INIT Load AR Fact" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 20]"
+      DTS:CreationName=""
+      DTS:DTSID="{49139EA6-FE5A-46F3-9E12-969903459885}"
+      DTS:From="Package\Archive"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 20"
+      DTS:To="Package\Ops Archive" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 21]"
+      DTS:CreationName=""
+      DTS:DTSID="{C266A091-31C9-46CD-9F00-F4EAA1B0D9A9}"
+      DTS:From="Package\Ops Archive"
+      DTS:ObjectName="Constraint 21"
+      DTS:To="Package\Get Validation Result" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 22]"
+      DTS:CreationName=""
+      DTS:DTSID="{B4B5A7D9-86D4-44ED-8056-F7D7A9F9C79D}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::RunArchives]==&quot;No&quot;"
+      DTS:From="Package\04-INIT Load AR Fact"
+      DTS:ObjectName="Constraint 22"
+      DTS:To="Package\Get Validation Result" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{28538437-6ACE-43DD-A2D9-EE55B6930B3F}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::RunArchives]==&quot;Yes&quot;"
+      DTS:From="Package\04-INIT Load AR Fact"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Archive" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{65447100-8C58-4520-B109-45B0832337F1}"
+      DTS:From="Package\00 INC Copy New Files"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\01-INC Dims" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{E42F7FFE-DF2E-473F-81C1-FD5B7F4E96EB}"
+      DTS:From="Package\Update Error Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\03-INIT Load Trip Dims" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{DE617113-1C89-4278-9CBA-B9C69E37834D}"
+      DTS:From="Package\00 INC Copy New Files"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Send Error Email"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{129F33F8-8457-4AC3-AB7F-DF5711A7EDEC}"
+      DTS:From="Package\Create Processing Group"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\00 INC Copy New Files" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{3081ABBD-5055-42F2-8622-ACEC391144F2}"
+      DTS:From="Package\05-INIT Process Cube"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 8"
+      DTS:To="Package\Update Processing Group Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{E9DE029D-7632-478D-B531-D310FC79D250}"
+      DTS:From="Package\Update Processing Group Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 9"
+      DTS:To="Package\Cube Refresh Success" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{0719EA9D-8EE3-472A-8149-DDB04065FAAF}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{31FD12D9-A1D4-4038-8B5F-35F11430FE8C}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\DW Failure"
+          DTS:CreationName="Microsoft.SendMailTask"
+          DTS:Description="Send Mail Task"
+          DTS:DTSID="{63AD2927-11B6-4DA4-9ED6-77481F3AEE86}"
+          DTS:ExecutableType="Microsoft.SendMailTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DW Failure"
+          DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SendMailTask:SendMailTaskData
+              SendMailTask:SMTPServer="{8105838F-AA5C-4648-A52F-970F0E5E4622}"
+              SendMailTask:From="AMRPBSReports@evhc.net"
+              SendMailTask:To="Raghvendra.Singh@gmr.net;Darrick.Webster@gmr.net;Randel.Amos@gmr.net;John.Martin2@gmr.net"
+              SendMailTask:Subject="Failed -- AR Incremental Load Failed"
+              SendMailTask:Priority="High" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\00 INC Copy New Files"
+          TopLeft="547.995283000242,87.1603773584906" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\01-INC Dims"
+          TopLeft="470.049528292574,169.470754705358" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\02-INC Extract to Staging"
+          TopLeft="393.353773566279,251.131132063849" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\03-INIT Load Trip Dims"
+          TopLeft="237.462264150943,413.801886792453" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\04-INIT Load AR Fact"
+          TopLeft="159.516509443275,495.462264150943" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\05-INIT Process Cube"
+          TopLeft="465.294811311442,984.791509422339" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Archive"
+          TopLeft="82.8207547169811,577.122641509434" />
+        <NodeLayout
+          Size="196,43"
+          Id="Package\Create Processing Group"
+          TopLeft="546.745283018868,5.5" />
+        <NodeLayout
+          Size="183,43"
+          Id="Package\Cube Refresh Success"
+          TopLeft="387.349056603774,1147.46226415094" />
+        <NodeLayout
+          Size="136,70"
+          Id="Package\DW Success"
+          TopLeft="466.544811292815,878.468867889659" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Get Validation Result"
+          TopLeft="464.669811320755,794.858490566038" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Ops Archive"
+          TopLeft="160.141509433962,658.783018867925" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email"
+          TopLeft="1087.99056603774,168.820754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 1"
+          TopLeft="933.349056603774,250.481132075472" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 2"
+          TopLeft="778.707547169811,332.141509433962" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 3"
+          TopLeft="617.084905660377,415.433018856302" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 4"
+          TopLeft="468.7995283112,496.11226413932" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 5"
+          TopLeft="314.783018867925,577.122641509434" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 6"
+          TopLeft="92.2547169811321,746.443396226415" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 7"
+          TopLeft="5.5,658.783018867925" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Send Error Email 8"
+          TopLeft="541.990566037736,1065.80188679245" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Update Error Table"
+          TopLeft="315.408018858612,332.791509422339" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Update Processing Group Record"
+          TopLeft="387.349056603774,1065.80188679245" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="516.71619495924,213.470754705358">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-55.3624213929609,37.660377358491"
+              Start="0,0"
+              End="-55.3624213929609,30.160377358491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.3268977621765" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.3268977621765"
+                    Point2="0,15.3268977621765"
+                    Point3="-4,15.3268977621765" />
+                  <mssgle:LineSegment
+                    End="-51.3624213929609,15.3268977621765" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-51.3624213929609,15.3268977621765"
+                    Point2="-55.3624213929609,15.3268977621765"
+                    Point3="-55.3624213929609,19.3268977621766" />
+                  <mssgle:LineSegment
+                    End="-55.3624213929609,30.160377358491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="440.020440232946,295.131132063849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.6124213743344,37.6603773584901"
+              Start="0,0"
+              End="-56.6124213743344,30.1603773584901">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.3268977621762" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.3268977621762"
+                    Point2="0,15.3268977621762"
+                    Point3="-4,15.3268977621762" />
+                  <mssgle:LineSegment
+                    End="-52.6124213743344,15.3268977621762" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-52.6124213743344,15.3268977621762"
+                    Point2="-56.6124213743344,15.3268977621762"
+                    Point3="-56.6124213743344,19.3268977621762" />
+                  <mssgle:LineSegment
+                    End="-56.6124213743344,30.1603773584901" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="533.607311306785,838.858490566038">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.6103773236212"
+              Start="0,0"
+              End="0,32.1103773236212">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.1103773236212" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 11]"
+          TopLeft="559.382861625907,213.470754705358">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="441.966194977867,37.0103773701139"
+              Start="0,0"
+              End="441.966194977867,29.5103773701139">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.0623628831859" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.0623628831859"
+                    Point2="0,15.0623628831859"
+                    Point3="4,15.0623628831859" />
+                  <mssgle:LineSegment
+                    End="437.966194977867,15.0623628831859" />
+                  <mssgle:CubicBezierSegment
+                    Point1="437.966194977867,15.0623628831859"
+                    Point2="441.966194977867,15.0623628831859"
+                    Point3="441.966194977867,19.0623628831859" />
+                  <mssgle:LineSegment
+                    End="441.966194977867,29.5103773701139" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="205.741749832683,20.0623628831859,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 12]"
+          TopLeft="482.687106899613,295.131132063849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="364.020440270198,37.010377370113"
+              Start="0,0"
+              End="364.020440270198,29.510377370113">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.0623628831855" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.0623628831855"
+                    Point2="0,15.0623628831855"
+                    Point3="4,15.0623628831855" />
+                  <mssgle:LineSegment
+                    End="360.020440270198,15.0623628831855" />
+                  <mssgle:CubicBezierSegment
+                    Point1="360.020440270198,15.0623628831855"
+                    Point2="364.020440270198,15.0623628831855"
+                    Point3="364.020440270198,19.0623628831855" />
+                  <mssgle:LineSegment
+                    End="364.020440270198,29.510377370113" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="166.768872478849,20.0623628831855,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 13]"
+          TopLeft="404.741352191945,376.791509422339">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="280.343553468432,38.641509433963"
+              Start="0,0"
+              End="280.343553468432,31.141509433963">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.7261956998687" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.7261956998687"
+                    Point2="0,15.7261956998687"
+                    Point3="4,15.7261956998687" />
+                  <mssgle:LineSegment
+                    End="276.343553468432,15.7261956998687" />
+                  <mssgle:CubicBezierSegment
+                    Point1="276.343553468432,15.7261956998687"
+                    Point2="280.343553468432,15.7261956998687"
+                    Point3="280.343553468432,19.7261956998687" />
+                  <mssgle:LineSegment
+                    End="280.343553468432,31.141509433963" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="124.930429077966,20.7261956998687,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 14]"
+          TopLeft="326.795597484276,457.801886792453">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="210.003930826924,38.3103773468669"
+              Start="0,0"
+              End="210.003930826924,30.8103773468669">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.5914326411667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.5914326411667"
+                    Point2="0,15.5914326411667"
+                    Point3="4,15.5914326411667" />
+                  <mssgle:LineSegment
+                    End="206.003930826924,15.5914326411667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="206.003930826924,15.5914326411667"
+                    Point2="210.003930826924,15.5914326411667"
+                    Point3="210.003930826924,19.5914326411667" />
+                  <mssgle:LineSegment
+                    End="210.003930826924,30.8103773468669" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="89.7606177572119,20.5914326411667,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 15]"
+          TopLeft="227.516509443275,539.462264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="155.26650942465,37.660377358491"
+              Start="0,0"
+              End="155.26650942465,30.160377358491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.8301886792455" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.8301886792455"
+                    Point2="0,18.8301886792455"
+                    Point3="4,18.8301886792455" />
+                  <mssgle:LineSegment
+                    End="151.26650942465,18.8301886792455" />
+                  <mssgle:CubicBezierSegment
+                    Point1="151.26650942465,18.8301886792455"
+                    Point2="155.26650942465,18.8301886792455"
+                    Point3="155.26650942465,22.8301886792455" />
+                  <mssgle:LineSegment
+                    End="155.26650942465,30.160377358491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="62.3919070560749,23.8301886792455,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 16]"
+          TopLeft="533.919811302129,948.468867889659">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.3226415326799"
+              Start="0,0"
+              End="0,28.8226415326799">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.8226415326799" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 16 1]"
+          TopLeft="207.27358490566,702.707547169811">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-47.1320754716981,43.7358490566038"
+              Start="0,0"
+              End="-47.1320754716981,36.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.8490566037735" />
+                  <mssgle:LineSegment
+                    End="-47.1320754716981,21.8490566037735" />
+                  <mssgle:LineSegment
+                    End="-47.1320754716981,36.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-38.8073853920991,26.8490566037735,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 17]"
+          TopLeft="129.952830188679,621.047169811321">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.5660377358491,37.7358490566038"
+              Start="0,0"
+              End="-56.5660377358491,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8679245283018" />
+                  <mssgle:LineSegment
+                    End="-56.5660377358491,18.8679245283018" />
+                  <mssgle:LineSegment
+                    End="-56.5660377358491,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-43.5243665241746,23.8679245283018,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 18]"
+          TopLeft="554.628144644775,1028.79150942234">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="55.3624213929608,37.010377370111"
+              Start="0,0"
+              End="55.3624213929608,29.510377370111">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.0623628831847" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.0623628831847"
+                    Point2="0,15.0623628831847"
+                    Point3="4,15.0623628831847" />
+                  <mssgle:LineSegment
+                    End="51.3624213929608,15.0623628831847" />
+                  <mssgle:CubicBezierSegment
+                    Point1="51.3624213929608,15.0623628831847"
+                    Point2="55.3624213929608,15.0623628831847"
+                    Point3="55.3624213929608,19.0623628831847" />
+                  <mssgle:LineSegment
+                    End="55.3624213929608,29.510377370111" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="12.4398630402304,20.0623628831847,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="284.12893081761,457.801886792453">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.6124213743345,37.6603773584899"
+              Start="0,0"
+              End="-56.6124213743345,30.1603773584899">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.3268977621761" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.3268977621761"
+                    Point2="0,15.3268977621761"
+                    Point3="-4,15.3268977621761" />
+                  <mssgle:LineSegment
+                    End="-52.6124213743345,15.3268977621761" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-52.6124213743345,15.3268977621761"
+                    Point2="-56.6124213743345,15.3268977621761"
+                    Point3="-56.6124213743345,19.3268977621761" />
+                  <mssgle:LineSegment
+                    End="-56.6124213743345,30.1603773584899" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 20]"
+          TopLeft="171.462264150943,621.047169811321">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="56.5660377358491,37.7358490566038"
+              Start="0,0"
+              End="56.5660377358491,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8679245283018" />
+                  <mssgle:LineSegment
+                    End="56.5660377358491,18.8679245283018" />
+                  <mssgle:LineSegment
+                    End="56.5660377358491,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 21]"
+          TopLeft="248.783018867925,702.707547169811">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="263.018867924528,92.1509433962264"
+              Start="0,0"
+              End="263.018867924528,84.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.0754716981132" />
+                  <mssgle:LineSegment
+                    End="263.018867924528,46.0754716981132" />
+                  <mssgle:LineSegment
+                    End="263.018867924528,84.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 22]"
+          TopLeft="259.516509443275,539.462264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="251.819968544146,255.396226415095"
+              Start="0,0"
+              End="251.819968544146,247.896226415095">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,107.220937309799" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,107.220937309799"
+                    Point2="0,111.220937309799"
+                    Point3="4,111.220937309799" />
+                  <mssgle:LineSegment
+                    End="247.819968544146,111.220937309799" />
+                  <mssgle:CubicBezierSegment
+                    Point1="247.819968544146,111.220937309799"
+                    Point2="251.819968544146,111.220937309799"
+                    Point3="251.819968544146,115.220937309799" />
+                  <mssgle:LineSegment
+                    End="251.819968544146,247.896226415095" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="117.909984272073,116.220937309799,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="195.516509443275,539.462264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-44.6957547262941,37.660377358491"
+              Start="0,0"
+              End="-44.6957547262941,30.160377358491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.03628447024689" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.03628447024689"
+                    Point2="0,13.0362844702469"
+                    Point3="-4,13.0362844702469" />
+                  <mssgle:LineSegment
+                    End="-40.6957547262941,13.0362844702469" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-40.6957547262941,13.0362844702469"
+                    Point2="-44.6957547262941,13.0362844702469"
+                    Point3="-44.6957547262941,17.0362844702469" />
+                  <mssgle:LineSegment
+                    End="-44.6957547262941,30.160377358491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-30.3478773631471,18.0362844702469,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="594.661949666908,131.160377358491">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.6124213743343,38.3103773468674"
+              Start="0,0"
+              End="-56.6124213743343,30.8103773468674">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.591432641167" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.591432641167"
+                    Point2="0,15.591432641167"
+                    Point3="-4,15.591432641167" />
+                  <mssgle:LineSegment
+                    End="-52.6124213743343,15.591432641167" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-52.6124213743343,15.591432641167"
+                    Point2="-56.6124213743343,15.591432641167"
+                    Point3="-56.6124213743343,19.591432641167" />
+                  <mssgle:LineSegment
+                    End="-56.6124213743343,30.8103773468674" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="362.074685525278,376.791509422339">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.6124213743354,37.0103773701139"
+              Start="0,0"
+              End="-56.6124213743354,29.5103773701139">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.0623628831859" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.0623628831859"
+                    Point2="0,15.0623628831859"
+                    Point3="-4,15.0623628831859" />
+                  <mssgle:LineSegment
+                    End="-52.6124213743354,15.0623628831859" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-52.6124213743354,15.0623628831859"
+                    Point2="-56.6124213743354,15.0623628831859"
+                    Point3="-56.6124213743354,19.0623628831859" />
+                  <mssgle:LineSegment
+                    End="-56.6124213743354,29.5103773701139" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="637.328616333575,131.160377358491">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="518.661949704165,37.6603773584904"
+              Start="0,0"
+              End="518.661949704165,30.1603773584904">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.3268977621763" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.3268977621763"
+                    Point2="0,15.3268977621763"
+                    Point3="4,15.3268977621763" />
+                  <mssgle:LineSegment
+                    End="514.661949704165,15.3268977621763" />
+                  <mssgle:CubicBezierSegment
+                    Point1="514.661949704165,15.3268977621763"
+                    Point2="518.661949704165,15.3268977621763"
+                    Point3="518.661949704165,19.3268977621763" />
+                  <mssgle:LineSegment
+                    End="518.661949704165,30.1603773584904" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="244.089627195833,20.3268977621763,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="644.745283018868,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.7500000186263,38.9937106918239"
+              Start="0,0"
+              End="-28.7500000186263,31.4937106918239">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.496855345912" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.496855345912"
+                    Point2="0,19.496855345912"
+                    Point3="-4,19.496855345912" />
+                  <mssgle:LineSegment
+                    End="-24.7500000186263,19.496855345912" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.7500000186263,19.496855345912"
+                    Point2="-28.7500000186263,19.496855345912"
+                    Point3="-28.7500000186263,23.496855345912" />
+                  <mssgle:LineSegment
+                    End="-28.7500000186263,31.4937106918239" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 8]"
+          TopLeft="511.961477978109,1028.79150942234">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.6124213743346,37.010377370111"
+              Start="0,0"
+              End="-56.6124213743346,29.510377370111">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.0623628831847" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.0623628831847"
+                    Point2="0,15.0623628831847"
+                    Point3="-4,15.0623628831847" />
+                  <mssgle:LineSegment
+                    End="-52.6124213743346,15.0623628831847" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-52.6124213743346,15.0623628831847"
+                    Point2="-56.6124213743346,15.0623628831847"
+                    Point3="-56.6124213743346,19.0623628831847" />
+                  <mssgle:LineSegment
+                    End="-56.6124213743346,29.510377370111" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 9]"
+          TopLeft="455.349056603774,1109.80188679245">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.3333333333333,37.66037735849"
+              Start="0,0"
+              End="23.3333333333333,30.16037735849">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.830188679245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.830188679245"
+                    Point2="0,18.830188679245"
+                    Point3="4,18.830188679245" />
+                  <mssgle:LineSegment
+                    End="19.3333333333333,18.830188679245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.3333333333333,18.830188679245"
+                    Point2="23.3333333333333,18.830188679245"
+                    Point3="23.3333333333333,22.830188679245" />
+                  <mssgle:LineSegment
+                    End="23.3333333333333,30.16037735849" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AR DW]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="131,42"
+          Id="Package.EventHandlers[OnError]\DW Failure"
+          TopLeft="111,70" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

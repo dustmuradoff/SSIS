@@ -1,0 +1,1962 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/8/2013 4:42:46 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{C8978A41-C4C4-4057-8F6A-44CEC19AC8FA}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="INC_MEDS"
+  DTS:PackageType="5"
+  DTS:VersionBuild="110"
+  DTS:VersionGUID="{6D803037-77D9-44A2-B84B-048E006B8F56}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Ancillary Tables]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9A9321A1-B795-4A86-9B38-F8C4D8ADEFF1}"
+      DTS:ObjectName="Ancillary Tables">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=EMSCDWH_CTRL;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AR DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B985DD55-6E25-46A5-A395-CAC30487A385}"
+      DTS:ObjectName="AR DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Error File]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{1ADA9162-E97C-4DF7-85E3-F90D9D2D4425}"
+      DTS:ObjectName="Error File">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::ErrorFileSource]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\dbo.MEDS_Dim_INC_2025-05-12_135247.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PCR_ID"
+              DTS:DTSID="{0347FE35-016D-4F03-8F88-4E878B438C3A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="INC_ZIP"
+              DTS:DTSID="{DF4CCB06-BCF4-4A02-93EA-83BC9E02C747}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TemplateTypeOfCall"
+              DTS:DTSID="{B76B4C6F-A533-41EF-A412-2CBF05D20238}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Crew1_Name"
+              DTS:DTSID="{A6EB7A68-A477-4B66-84D9-3AE1A73D1CCE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Crew1_OracleNum"
+              DTS:DTSID="{2A77347D-9083-494F-80E6-3DD380D6E151}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Crew1_Cert"
+              DTS:DTSID="{FA9F6E92-396B-494C-AB91-DCBFC11D8683}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Crew2_Name"
+              DTS:DTSID="{20FCD3E3-C3D1-4CC4-985C-F35553B5DA6C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Crew2_OracleNum"
+              DTS:DTSID="{15160F80-E152-4DAE-B381-BC2BCC0E76E5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Crew2_Cert"
+              DTS:DTSID="{A86FA2B7-D3E7-437E-A8F7-0BA599E8D0A3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="No_Pt_Sig_Reason"
+              DTS:DTSID="{5BD0D068-0C35-48EB-A6C3-0BA2C6BDD5DA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="250"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Primary_Impression"
+              DTS:DTSID="{ECD7CC8A-E32A-4318-ADBE-14071AF4D1CF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="303"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Secondary_Impression"
+              DTS:DTSID="{A82D0723-A0D5-4799-8EA9-A58C2237DF5C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="15"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MEDS_Version"
+              DTS:DTSID="{7779ABD2-08D8-4420-90FF-B44922A33715}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:MaximumWidth="25"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MEDS_Instance"
+              DTS:DTSID="{F5E2D62A-81F4-4CCF-895C-1605851D3C72}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DateTransmitted"
+              DTS:DTSID="{6BFD47E9-079A-496C-90B9-6E3A273B56ED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x005E_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{6C91B5C8-B9D6-4842-89E8-1F5969F5FFEC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{F3B03845-AA4D-455D-AFAC-260260151ED8}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MEDS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FEC847BB-8ACB-444B-ABB3-D7B2B34642DF}"
+      DTS:ObjectName="MEDS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLMEDS02;Initial Catalog=EPCR3_Production;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-INC_MEDS-{FEC847BB-8ACB-444B-ABB3-D7B2B34642DF}MEDS;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="AuditID"
+      DTS:ConfigurationVariable="\Package.Variables[User::ParentID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{28C9F240-8272-4197-9E57-B8CE2EC81FAC}"
+      DTS:ObjectName="SetParentID" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{717D6C5E-C323-4993-BDFF-4ECC37497D9B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{44BC59D3-280A-4252-BD4A-EE1F87FAC6E4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditTable">
+      <DTS:VariableValue
+        DTS:DataType="8">Logs.Dim_Audit</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7EFE625D-4C50-4897-8E2A-1A53F42A4AD3}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1C960DEB-96B9-442F-B981-BBDFB102AA18}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="REPLACE(REPLACE(REPLACE(REPLACE(@[User::ErrorFilePath] +  @[User::TableName] + &quot;_INC_&quot; + (DT_WSTR,50) (DT_DBTIMESTAMP) @[System::StartTime] + &quot;.txt&quot;,,&quot;:&quot;,&quot;&quot;),&quot;[&quot;,&quot;&quot;),&quot;]&quot;,&quot;&quot;),&quot; &quot;,&quot;_&quot;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ErrorFileSource">
+      <DTS:VariableValue
+        DTS:DataType="8">\\DDCPSQLREVENUE1\Finance_Department\AMR_SQL_AR\Logs\Errors\dbo.MEDS_Dim_INC_2025-05-12_135247.txt</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{33015755-0FB2-4031-B3A4-0AEA418F5895}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxCreatedDT">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BA1B96A6-6B72-4952-803F-F0C171A575B9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxModifiedDT">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7CADAAAB-5C66-4748-A50E-63B7BE8DBEC0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PackageType">
+      <DTS:VariableValue
+        DTS:DataType="8">Incremental Load</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{722DF362-02F5-426B-B867-891315B0B1E0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ParentID">
+      <DTS:VariableValue
+        DTS:DataType="3">-1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{60D718D8-2B80-4C2A-B4C1-420D3C402A6F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{65F2FEDA-32A2-4703-B08F-476B662C240E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountExtract">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2B0365ED-966C-48BF-ABAB-F05D7D97893E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::RowCountTableFinal]-@[User::RowCountTableInitial]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountInsert">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9E4A9557-3010-46BA-83A0-8DB14FFE642C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountTableFinal">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8D9DBA83-1B7F-4A04-AFE7-1E892090DD81}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountTableInitial">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A20C46D5-5CFB-4F28-8522-6F65031690B1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountUpdate">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{45786DF5-28C7-4F35-B537-E772FDE1C8A7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">[dbo].[MEDS_Dim]</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{4EA789AF-DD00-40EA-BC0A-99653E2BAC24}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{C3C46B17-BAE9-4B7B-B913-6A8BDADE4EFC}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select * from dbo.vw_AUDIO where datetransmitted&gt;'&quot; + @[User::MaxCreatedDT] + &quot;';&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLSelectNewData">
+          <DTS:VariableValue
+            DTS:DataType="8">select * from dbo.vw_AUDIO where datetransmitted&gt;'';</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy Data\AR DW"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="AR DW"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable">User::TableName</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">4</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\AR DW.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AR DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AR DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[PCR_ID]"
+                      cachedDataType="i8"
+                      cachedName="PCR_ID"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[PCR_ID]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[PCR_ID]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[INC_ZIP]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="INC_ZIP"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[INC_ZIP]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[INC_ZIP]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[TemplateTypeOfCall]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TemplateTypeOfCall"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[TemplateTypeOfCall]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[TemplateTypeOfCall]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Crew1_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Crew1_Name"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew1_Name]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Name]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Crew1_OracleNum]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Crew1_OracleNum"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew1_OracleNum]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_OracleNum]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Crew1_Cert]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Crew1_Cert"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew1_Cert]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Cert]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Crew2_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Crew2_Name"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew2_Name]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Name]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Crew2_OracleNum]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Crew2_OracleNum"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew2_OracleNum]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_OracleNum]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Crew2_Cert]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Crew2_Cert"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew2_Cert]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Cert]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[No_Pt_Sig_Reason]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="No_Pt_Sig_Reason"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[No_Pt_Sig_Reason]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[No_Pt_Sig_Reason]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Primary_Impression]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Primary_Impression"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Primary_Impression]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Primary_Impression]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[Secondary_Impression]"
+                      cachedDataType="wstr"
+                      cachedLength="2000"
+                      cachedName="Secondary_Impression"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Secondary_Impression]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Secondary_Impression]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[MEDS_Version]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="MEDS_Version"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[MEDS_Version]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Version]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[MEDS_Instance]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="MEDS_Instance"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[MEDS_Instance]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Instance]" />
+                    <inputColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].Columns[DateTransmitted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateTransmitted"
+                      externalMetadataColumnId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[DateTransmitted]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[DateTransmitted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[PCR_ID]"
+                      dataType="i8"
+                      name="PCR_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[INC_ZIP]"
+                      dataType="wstr"
+                      length="10"
+                      name="INC_ZIP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[TemplateTypeOfCall]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TemplateTypeOfCall" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew1_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Crew1_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew1_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      name="Crew1_OracleNum" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew1_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Crew1_Cert" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew2_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Crew2_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew2_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      name="Crew2_OracleNum" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Crew2_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Crew2_Cert" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[No_Pt_Sig_Reason]"
+                      dataType="wstr"
+                      length="255"
+                      name="No_Pt_Sig_Reason" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Primary_Impression]"
+                      dataType="wstr"
+                      length="250"
+                      name="Primary_Impression" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[Secondary_Impression]"
+                      dataType="nText"
+                      name="Secondary_Impression" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[MEDS_Version]"
+                      dataType="wstr"
+                      length="15"
+                      name="MEDS_Version" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[MEDS_Instance]"
+                      dataType="wstr"
+                      length="25"
+                      name="MEDS_Instance" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[DateTransmitted]"
+                      dataType="dbTimeStamp"
+                      name="DateTransmitted" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input].ExternalColumns[MEDSDim_PK]"
+                      dataType="i4"
+                      name="MEDSDim_PK" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\CTRL DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="CTRL DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[ANC].[AccountStatus]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable">User::TableName</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from dbo.vw_AUDIO;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SQLSelectNewData</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\CTRL DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MEDS]"
+                  connectionManagerRefId="Package.ConnectionManagers[MEDS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[PCR_ID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[PCR_ID]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[PCR_ID]"
+                      name="PCR_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[INC_ZIP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[INC_ZIP]"
+                      length="10"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[INC_ZIP]"
+                      name="INC_ZIP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[TemplateTypeOfCall]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[TemplateTypeOfCall]"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[TemplateTypeOfCall]"
+                      name="TemplateTypeOfCall"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew1_Name]"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Name]"
+                      name="Crew1_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_OracleNum]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew1_OracleNum]"
+                      length="20"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_OracleNum]"
+                      name="Crew1_OracleNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew1_Cert]"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Cert]"
+                      name="Crew1_Cert"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew2_Name]"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Name]"
+                      name="Crew2_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_OracleNum]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew2_OracleNum]"
+                      length="20"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_OracleNum]"
+                      name="Crew2_OracleNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew2_Cert]"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Cert]"
+                      name="Crew2_Cert"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[No_Pt_Sig_Reason]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[No_Pt_Sig_Reason]"
+                      length="255"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[No_Pt_Sig_Reason]"
+                      name="No_Pt_Sig_Reason"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Primary_Impression]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Primary_Impression]"
+                      length="250"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Primary_Impression]"
+                      name="Primary_Impression"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Secondary_Impression]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Secondary_Impression]"
+                      length="2000"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Secondary_Impression]"
+                      name="Secondary_Impression"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Version]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[MEDS_Version]"
+                      length="15"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Version]"
+                      name="MEDS_Version"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Instance]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[MEDS_Instance]"
+                      length="25"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Instance]"
+                      name="MEDS_Instance"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[DateTransmitted]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[DateTransmitted]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[DateTransmitted]"
+                      name="DateTransmitted"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[PCR_ID]"
+                      dataType="i8"
+                      name="PCR_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[INC_ZIP]"
+                      dataType="wstr"
+                      length="10"
+                      name="INC_ZIP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[TemplateTypeOfCall]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TemplateTypeOfCall" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew1_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Crew1_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew1_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      name="Crew1_OracleNum" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew1_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Crew1_Cert" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew2_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Crew2_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew2_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      name="Crew2_OracleNum" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Crew2_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Crew2_Cert" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[No_Pt_Sig_Reason]"
+                      dataType="wstr"
+                      length="255"
+                      name="No_Pt_Sig_Reason" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Primary_Impression]"
+                      dataType="wstr"
+                      length="250"
+                      name="Primary_Impression" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[Secondary_Impression]"
+                      dataType="nText"
+                      name="Secondary_Impression" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[MEDS_Version]"
+                      dataType="wstr"
+                      length="15"
+                      name="MEDS_Version" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[MEDS_Instance]"
+                      dataType="wstr"
+                      length="25"
+                      name="MEDS_Instance" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].ExternalColumns[DateTransmitted]"
+                      dataType="dbTimeStamp"
+                      name="DateTransmitted" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[PCR_ID]"
+                      dataType="i8"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[PCR_ID]"
+                      name="PCR_ID" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[INC_ZIP]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[INC_ZIP]"
+                      name="INC_ZIP" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[TemplateTypeOfCall]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[TemplateTypeOfCall]"
+                      name="TemplateTypeOfCall" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew1_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew1_Name]"
+                      name="Crew1_Name" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew1_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew1_OracleNum]"
+                      name="Crew1_OracleNum" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew1_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew1_Cert]"
+                      name="Crew1_Cert" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew2_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew2_Name]"
+                      name="Crew2_Name" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew2_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew2_OracleNum]"
+                      name="Crew2_OracleNum" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew2_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Crew2_Cert]"
+                      name="Crew2_Cert" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[No_Pt_Sig_Reason]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[No_Pt_Sig_Reason]"
+                      name="No_Pt_Sig_Reason" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Primary_Impression]"
+                      dataType="wstr"
+                      length="250"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Primary_Impression]"
+                      name="Primary_Impression" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Secondary_Impression]"
+                      dataType="nText"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[Secondary_Impression]"
+                      name="Secondary_Impression" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[MEDS_Version]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[MEDS_Version]"
+                      name="MEDS_Version" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[MEDS_Instance]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[MEDS_Instance]"
+                      name="MEDS_Instance" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[DateTransmitted]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[DateTransmitted]"
+                      name="DateTransmitted" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Error File"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Error File"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy Data\Error File.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Error File]"
+                  connectionManagerRefId="Package.ConnectionManagers[Error File]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[PCR_ID]"
+                      cachedDataType="i8"
+                      cachedName="PCR_ID"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[PCR_ID]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[PCR_ID]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[INC_ZIP]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="INC_ZIP"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[INC_ZIP]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[INC_ZIP]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[TemplateTypeOfCall]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TemplateTypeOfCall"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[TemplateTypeOfCall]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[TemplateTypeOfCall]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Crew1_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Crew1_Name"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew1_Name]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Name]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Crew1_OracleNum]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Crew1_OracleNum"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew1_OracleNum]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_OracleNum]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Crew1_Cert]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Crew1_Cert"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew1_Cert]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew1_Cert]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Crew2_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Crew2_Name"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew2_Name]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Name]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Crew2_OracleNum]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Crew2_OracleNum"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew2_OracleNum]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_OracleNum]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Crew2_Cert]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Crew2_Cert"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew2_Cert]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Crew2_Cert]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[No_Pt_Sig_Reason]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="No_Pt_Sig_Reason"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[No_Pt_Sig_Reason]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[No_Pt_Sig_Reason]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Primary_Impression]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="Primary_Impression"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Primary_Impression]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Primary_Impression]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[Secondary_Impression]"
+                      cachedDataType="wstr"
+                      cachedLength="2000"
+                      cachedName="Secondary_Impression"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Secondary_Impression]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[Secondary_Impression]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[MEDS_Version]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="MEDS_Version"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[MEDS_Version]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Version]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[MEDS_Instance]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="MEDS_Instance"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[MEDS_Instance]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[MEDS_Instance]" />
+                    <inputColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].Columns[DateTransmitted]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DateTransmitted"
+                      externalMetadataColumnId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[DateTransmitted]"
+                      lineageId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output].Columns[DateTransmitted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[PCR_ID]"
+                      dataType="i8"
+                      name="PCR_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[INC_ZIP]"
+                      dataType="wstr"
+                      length="10"
+                      name="INC_ZIP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[TemplateTypeOfCall]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TemplateTypeOfCall" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew1_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Crew1_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew1_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      name="Crew1_OracleNum" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew1_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Crew1_Cert" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew2_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Crew2_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew2_OracleNum]"
+                      dataType="wstr"
+                      length="20"
+                      name="Crew2_OracleNum" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Crew2_Cert]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Crew2_Cert" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[No_Pt_Sig_Reason]"
+                      dataType="wstr"
+                      length="255"
+                      name="No_Pt_Sig_Reason" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Primary_Impression]"
+                      dataType="wstr"
+                      length="250"
+                      name="Primary_Impression" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[Secondary_Impression]"
+                      dataType="nText"
+                      name="Secondary_Impression" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[MEDS_Version]"
+                      dataType="wstr"
+                      length="15"
+                      name="MEDS_Version" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[MEDS_Instance]"
+                      dataType="wstr"
+                      length="25"
+                      name="MEDS_Instance" />
+                    <externalMetadataColumn
+                      refId="Package\Copy Data\Error File.Inputs[Flat File Destination Input].ExternalColumns[DateTransmitted]"
+                      dataType="dbTimeStamp"
+                      name="DateTransmitted" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Get Error Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Get Error Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountError</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Get Error Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Get Error Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Get Error Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy Data\Get Extract count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts the rows in a dataset."
+              name="Get Extract count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountExtract</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy Data\Get Extract count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy Data.Paths[OLE DB Destination Error Output]"
+              endId="Package\Copy Data\Get Error Count.Inputs[Row Count Input 1]"
+              name="OLE DB Destination Error Output"
+              startId="Package\Copy Data\AR DW.Outputs[OLE DB Destination Error Output]" />
+            <path
+              refId="Package\Copy Data.Paths[OLE DB Source Output]"
+              endId="Package\Copy Data\Get Extract count.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\Copy Data\CTRL DB.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 1]"
+              endId="Package\Copy Data\AR DW.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Get Extract count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Copy Data.Paths[Row Count Output 11]"
+              endId="Package\Copy Data\Error File.Inputs[Flat File Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Copy Data\Get Error Count.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B9CFF7C6-A46F-4EFA-8A88-12E7441A5224}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{50342BB5-F0EA-4398-9E79-F8BDD8A0ABDA}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;insert into &quot; + @[User::AuditTable] + &quot; (&#xA;ParentAuditID,&#xA;PackageName,&#xA;PackageGUID,&#xA;PackageVersionGUID,&#xA;PackageVersionMajor,&#xA;PackageVersionMinor,&#xA;TableName,&#xA;UserName,&#xA;MachineName,&#xA;ExecStartDT,&#xA;PackageType,&#xA;Success)&#xA;VALUES&#xA;(&quot;+ (DT_WSTR,10)@[User::ParentID] + &quot;,'&quot;&#xA;+ (DT_WSTR,50)@[System::PackageName] + &quot;', '&quot;&#xA;+ (DT_WSTR,50)@[System::PackageID] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::VersionGUID] + &quot;',&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMajor]+ &quot;,&quot;&#xA;+ (DT_WSTR,10) @[System::VersionMinor]+ &quot;,'&quot;&#xA;+@[User::TableName]+&quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::UserName] + &quot;','&quot;&#xA;+ (DT_WSTR,50)@[System::MachineName] + &quot;','&quot;&#xA;+(DT_WSTR,50)@[System::StartTime] +&quot;','&quot;&#xA;+ (DT_WSTR,50) @[User::PackageType]&#xA;+ &quot;','N');&#xA;&#xA;select ? = scope_identity()&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLCreateAuditRecord">
+          <DTS:VariableValue
+            DTS:DataType="8">insert into Logs.Dim_Audit (
+ParentAuditID,
+PackageName,
+PackageGUID,
+PackageVersionGUID,
+PackageVersionMajor,
+PackageVersionMinor,
+TableName,
+UserName,
+MachineName,
+ExecStartDT,
+PackageType,
+Success)
+VALUES
+(-1,'INC_MEDS', '{C8978A41-C4C4-4057-8F6A-44CEC19AC8FA}','{6D803037-77D9-44A2-B84B-048E006B8F56}',1,0,'[dbo].[MEDS_Dim]','EMSC\sarahsharipova','VASTEADML059','5/12/2025 1:52:47 PM','Incremental Load','N');
+
+select ? = scope_identity()</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B985DD55-6E25-46A5-A395-CAC30487A385}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLCreateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delete error file if no errors"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{AEB9401B-C43E-4EFE-A1E5-E7897C16F599}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delete error file if no errors"
+      DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="User::ErrorFileSource"
+          TaskIsSourceVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Initial Table Row Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{06716B43-9EB4-4976-BA70-34313F115187}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Initial Table Row Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{8C263F4A-6996-48B7-9C4C-D3D8E04BD2FB}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select count(*), convert(varchar(23),max(datetransmitted),121) as datetransmitted from &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLGetInitialCount">
+          <DTS:VariableValue
+            DTS:DataType="8">select count(*), convert(varchar(23),max(datetransmitted),121) as datetransmitted from [dbo].[MEDS_Dim];</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B985DD55-6E25-46A5-A395-CAC30487A385}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLGetInitialCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCountTableInitial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::MaxCreatedDT" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Rows Loaded Count and MaxDateTime"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CFE8A0E6-725A-47FE-A0D5-E545130E9E67}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Rows Loaded Count and MaxDateTime"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{4D591A81-5377-481F-935F-6782AA5F02BD}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;select count(*), convert(varchar(23),max(datetransmitted),121) as datetransmitted from &quot; + @[User::TableName] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLGetLoadCount">
+          <DTS:VariableValue
+            DTS:DataType="8">select count(*), convert(varchar(23),max(datetransmitted),121) as datetransmitted from [dbo].[MEDS_Dim];</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B985DD55-6E25-46A5-A395-CAC30487A385}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLGetLoadCount"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCountTableFinal" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::MaxCreatedDT" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Audit Record"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B1CFC758-A1D6-4D83-A683-81D5D1206BAE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Audit Record"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{8CE72167-652A-4B95-B74E-D7243370322F}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="&quot;update &quot; + @[User::AuditTable] + &quot; set &#xA;ExecEndDT='&quot; + (DT_WSTR,50)GETDATE() + &quot;',&#xA;ExtractRowCount=&quot; + (DT_WSTR,10)@[User::RowCountExtract] + &quot;,&#xA;InsertRowCount=&quot; + (DT_WSTR,10)@[User::RowCountInsert] + &quot;,&#xA;ErrorRowCount=&quot; + (DT_WSTR,10)@[User::RowCountError] + &quot;,&#xA;TableInitialRowCount='&quot; + (DT_WSTR,10)@[User::RowCountTableInitial]+&quot;',&#xA;TableFinalRowCount=&quot; + (DT_WSTR,10)@[User::RowCountTableFinal]+&quot;,&#xA;TableMaxCreatedDateTime='&quot; + @[User::MaxCreatedDT]+&quot;',&#xA;TableMaxModifiedDateTime='&quot; + @[User::MaxModifiedDT]+&quot;',&#xA;Success='Y'&#xA;where AR_ETL_AuditID=&quot; + (DT_WSTR,50)@[User::AuditID] + &quot;;&quot;"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="SQLUpdateAuditRecord">
+          <DTS:VariableValue
+            DTS:DataType="8">update Logs.Dim_Audit set 
+ExecEndDT='2025-05-12 13:52:50.982000000',
+ExtractRowCount=0,
+InsertRowCount=0,
+ErrorRowCount=0,
+TableInitialRowCount='0',
+TableFinalRowCount=0,
+TableMaxCreatedDateTime='',
+TableMaxModifiedDateTime='',
+Success='Y'
+where AR_ETL_AuditID=0;</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B985DD55-6E25-46A5-A395-CAC30487A385}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::SQLUpdateAuditRecord" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{EFDE577A-5407-49CB-A699-FFD9E3FC62AB}"
+      DTS:From="Package\Get Initial Table Row Count"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Create Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B7FDA82-AE6D-4852-A07E-966B39E55E61}"
+      DTS:From="Package\Create Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Copy Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{90EFDFC4-2A9F-44FE-9960-29EC9BC0C6F0}"
+      DTS:From="Package\Copy Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Get Rows Loaded Count and MaxDateTime" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{78DC0A35-3363-4B0B-A03B-16B088572F1B}"
+      DTS:From="Package\Get Rows Loaded Count and MaxDateTime"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Audit Record" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{36DD93A4-CC00-4C44-81EB-A54297C9B467}"
+      DTS:EvalOp="1"
+      DTS:Expression="@[RowCountError]==0"
+      DTS:From="Package\Update Audit Record"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Delete error file if no errors" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data"
+          TopLeft="82.1792452830189,387.084905660377" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Create Audit Record"
+          TopLeft="82.1792452830189,305.424528301887" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Delete error file if no errors"
+          TopLeft="82.1792452830189,632.066037735849" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Get Initial Table Row Count"
+          TopLeft="81.1981132075472,214.971698113208" />
+        <NodeLayout
+          Size="228,44"
+          Id="Package\Get Rows Loaded Count and MaxDateTime"
+          TopLeft="36.2547169811321,468.745283018868" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Update Audit Record"
+          TopLeft="82.1792452830189,550.405660377358" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="149.084905660377,258.896226415094">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.981132075471706,46.5283018867925"
+              Start="0,0"
+              End="0.981132075471706,39.0283018867925">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.2830188679245" />
+                  <mssgle:LineSegment
+                    End="0.981132075471706,23.2830188679245" />
+                  <mssgle:LineSegment
+                    End="0.981132075471706,39.0283018867925" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="150.066037735849,349.349056603774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="150.066037735849,431.009433962264">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="150.066037735849,512.669811320755">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="150.066037735849,594.330188679245">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,7.11792452830189,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Instructions:&#xA;&#xA;1. Change TableName Variable&#xA;2. In Copy Data:&#xA;  a. Fix column refs&#xA;  b. Delete the Insert Error Records and Update Error Records sources and recreate&#xA;      them using the ErrorFileSource expression as the connection string expression (^ delim)&#xA;  c. Fix column mappings for error file"
+          ParentId="Package"
+          Size="465.333333333334,146"
+          Id="4cc32e43-b061-4313-ab48-fc97bd4be790"
+          TopLeft="5.5,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[Ancillary Tables]">
+    <DataSourceID>EMSCDWH CTRL</DataSourceID>
+  </ConnectionManager>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AR DW]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[MEDS]">
+    <DataSourceID>MEDS</DataSourceID>
+  </ConnectionManager>
+  <TaskHost
+    design-time-name="Package\Copy Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data\CTRL DB"
+          TopLeft="5.5,5.5" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data\Get Error Count"
+          TopLeft="5.5,250.481132075472" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data\Error File"
+          TopLeft="5.5,332.141509433962" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data\AR DW"
+          TopLeft="5.5,168.820754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy Data\Get Extract count"
+          TopLeft="5.5,87.1603773584906" />
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[Row Count Output 1]"
+          TopLeft="73.3867924528302,131.084905660377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[OLE DB Source Output]"
+          TopLeft="73.3867924528302,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[OLE DB Destination Error Output]"
+          TopLeft="73.3867924528302,212.745283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566037"
+              Start="0,0"
+              End="0,30.2358490566037">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566037" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-73.20890625,9.40112765330187,146.4178125,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Copy Data.Paths[Row Count Output 11]"
+          TopLeft="73.3867924528302,294.405660377359">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566037"
+              Start="0,0"
+              End="0,30.2358490566037">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566037" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,2520 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/7/2014 2:44:50 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EAKRPBS971A"
+  DTS:CreatorName="EMSC\syackey"
+  DTS:DTSID="{C969ED32-BDA5-4F0B-87E5-5CD01EDD0207}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="AR_Extractor"
+  DTS:PackageType="5"
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{DB3E5322-2AE6-4A17-BCFB-F9E7512B7AFA}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AMR AR]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D34BEDE3-23D3-4A3C-B805-CEEFB18E7DB6}"
+      DTS:ObjectName="AMR AR">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DDCPSQLREVENUE1;Initial Catalog=AMR_AR;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[EMSC SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:DTSID="{035349F4-74A0-4FE9-A710-2835EC01B72A}"
+      DTS:ObjectName="EMSC SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=smtp.emsc.net;UseWindowsAuthentication=False;EnableSsl=False;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Extractor Data]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D2C5EC8F-734A-4E51-B0DD-44150729FFDE}"
+      DTS:ObjectName="Extractor Data">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=\\DDCPSQLREVENUE1\AMR_SQL_AR\Extractor_Data.accdb;Provider=Microsoft.ACE.OLEDB.12.0;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EB0B083D-61D4-4AD3-A0FC-9B12D331A317}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EmailTo">
+      <DTS:VariableValue
+        DTS:DataType="8">raghvendra.singh@gmr.net</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy New Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{1D06087D-FFBC-4820-99BF-2065EEEA6E59}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy New Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy New Data\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Trip Number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Trip Number"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Number]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Balance Sort]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Balance Sort"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Balance Sort]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Queue Status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Queue Status"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Queue Status]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Date of Entry Aging Bucket]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Date of Entry Aging Bucket"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry Aging Bucket]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Bill as Division]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Bill as Division"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as Division]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Bill as LOB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Bill as LOB"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as LOB]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input].Columns[Patient Name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Patient Name"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Patient Name]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Trip Number]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="15"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Trip Number]"
+                      name="Copy of Trip Number"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Number]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Balance Sort]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Balance Sort]"
+                      name="Copy of Balance Sort"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Balance Sort]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Queue Status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Queue Status]"
+                      name="Copy of Queue Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Queue Status]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Date of Entry Aging Bucket]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="15"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Date of Entry Aging Bucket]"
+                      name="Copy of Date of Entry Aging Bucket"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry Aging Bucket]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Bill as Division]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Bill as Division]"
+                      name="Copy of Bill as Division"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as Division]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Bill as LOB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Bill as LOB]"
+                      name="Copy of Bill as LOB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as LOB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Patient Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Patient Name]"
+                      name="Copy of Patient Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Patient Name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy New Data\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">AR_Data</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy New Data\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Extractor Data]"
+                  connectionManagerRefId="Package.ConnectionManagers[Extractor Data]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PBS Center]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="PBS Center"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBS Center]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBS Center]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Financial Entity Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="113"
+                      cachedName="Financial Entity Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Financial Entity Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Financial Entity Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[State Name]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="State Name"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State Name]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[State Name]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[General Manager Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="113"
+                      cachedName="General Manager Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[General Manager Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[General Manager Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Business Unit Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="113"
+                      cachedName="Business Unit Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Business Unit Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Business Unit Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Division]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Division"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Division]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Division]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Line of Business Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="124"
+                      cachedName="Line of Business Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Line of Business Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Line of Business Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Date of Service]"
+                      cachedDataType="dbDate"
+                      cachedName="Date of Service"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date of Service]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Service]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Net Balance]"
+                      cachedDataType="numeric"
+                      cachedName="Net Balance"
+                      cachedPrecision="7"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Net Balance]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Net Balance]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Gross Balance]"
+                      cachedDataType="numeric"
+                      cachedName="Gross Balance"
+                      cachedPrecision="7"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Gross Balance]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Gross Balance]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PBT Financial Class Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="PBT Financial Class Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Financial Class Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Financial Class Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PBT Insurance Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="48"
+                      cachedName="PBT Insurance Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CBT Financial Class Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="CBT Financial Class Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Financial Class Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Financial Class Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CBT Insurance Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="48"
+                      cachedName="CBT Insurance Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Bill as TOB]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Bill as TOB"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill as TOB]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as TOB]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TOB Group - Emergency]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="TOB Group - Emergency"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TOB Group - Emergency]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[TOB Group - Emergency]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Collection Plan Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Collection Plan Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Collection Plan Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Collection Plan Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Contract Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Contract Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Contract Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Contract Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Date of Entry]"
+                      cachedDataType="dbDate"
+                      cachedName="Date of Entry"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date of Entry]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Trip Status Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="268"
+                      cachedName="Trip Status Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trip Status Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Status Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LOB]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="LOB"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LOB]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[LOB]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PBT Insurance Code]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="PBT Insurance Code"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Code]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Code]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CBT Insurance Code]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CBT Insurance Code"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Code]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Code]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Contract Code]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Contract Code"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Contract Code]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Contract Code]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PBT Insurance Category Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="58"
+                      cachedName="PBT Insurance Category Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Category Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Category Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PBT Insurance Group Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="58"
+                      cachedName="PBT Insurance Group Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Group Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Group Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CBT Insurance Category Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="58"
+                      cachedName="CBT Insurance Category Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Category Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Category Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CBT Insurance Group Combo]"
+                      cachedDataType="wstr"
+                      cachedLength="58"
+                      cachedName="CBT Insurance Group Combo"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Group Combo]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Group Combo]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Trip Number]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Copy of Trip Number"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trip Number]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Trip Number]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Balance Sort]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Balance Sort"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Balance Sort]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Balance Sort]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Queue Status]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Queue Status"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Queue Status]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Queue Status]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Date of Entry Aging Bucket]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Copy of Date of Entry Aging Bucket"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date of Entry Aging Bucket]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Date of Entry Aging Bucket]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Bill as Division]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Bill as Division"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill as Division]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Bill as Division]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Bill as LOB]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Bill as LOB"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill as LOB]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Bill as LOB]" />
+                    <inputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Patient Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Patient Name"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Patient Name]"
+                      lineageId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Patient Name]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBS Center]"
+                      dataType="wstr"
+                      length="20"
+                      name="PBS Center" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Financial Entity Combo]"
+                      dataType="wstr"
+                      length="113"
+                      name="Financial Entity Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State Name]"
+                      dataType="wstr"
+                      length="20"
+                      name="State Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[General Manager Combo]"
+                      dataType="wstr"
+                      length="113"
+                      name="General Manager Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Business Unit Combo]"
+                      dataType="wstr"
+                      length="113"
+                      name="Business Unit Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Division]"
+                      dataType="wstr"
+                      length="10"
+                      name="Division" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Line of Business Combo]"
+                      dataType="wstr"
+                      length="124"
+                      name="Line of Business Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date of Service]"
+                      dataType="date"
+                      name="Date of Service" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trip Number]"
+                      dataType="wstr"
+                      length="15"
+                      name="Trip Number" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Net Balance]"
+                      dataType="numeric"
+                      name="Net Balance"
+                      precision="7"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Gross Balance]"
+                      dataType="numeric"
+                      name="Gross Balance"
+                      precision="7"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Balance Sort]"
+                      dataType="wstr"
+                      length="50"
+                      name="Balance Sort" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Financial Class Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="PBT Financial Class Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Combo]"
+                      dataType="wstr"
+                      length="48"
+                      name="PBT Insurance Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Financial Class Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="CBT Financial Class Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Combo]"
+                      dataType="wstr"
+                      length="48"
+                      name="CBT Insurance Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill as TOB]"
+                      dataType="wstr"
+                      length="255"
+                      name="Bill as TOB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TOB Group - Emergency]"
+                      dataType="wstr"
+                      length="255"
+                      name="TOB Group - Emergency" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Collection Plan Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="Collection Plan Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Contract Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="Contract Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Queue Status]"
+                      dataType="wstr"
+                      length="50"
+                      name="Queue Status" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date of Entry]"
+                      dataType="date"
+                      name="Date of Entry" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trip Status Combo]"
+                      dataType="wstr"
+                      length="255"
+                      name="Trip Status Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LOB]"
+                      dataType="wstr"
+                      length="10"
+                      name="LOB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Code]"
+                      dataType="wstr"
+                      length="10"
+                      name="PBT Insurance Code" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Code]"
+                      dataType="wstr"
+                      length="10"
+                      name="CBT Insurance Code" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Contract Code]"
+                      dataType="wstr"
+                      length="10"
+                      name="Contract Code" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill as Division]"
+                      dataType="wstr"
+                      length="50"
+                      name="Bill as Division" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Bill as LOB]"
+                      dataType="wstr"
+                      length="50"
+                      name="Bill as LOB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Patient Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Patient Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Category Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="PBT Insurance Category Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PBT Insurance Group Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="PBT Insurance Group Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Category Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="CBT Insurance Category Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CBT Insurance Group Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="CBT Insurance Group Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Date of Entry Aging Bucket]"
+                      dataType="wstr"
+                      length="15"
+                      name="Date of Entry Aging Bucket" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy New Data\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy New Data\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy New Data\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy New Data\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT	Business_Dim.PBSCenter as [PBS Center]
+,Business_Dim.FinancialEntityLabel as [Financial Entity Combo]
+,Business_Dim.StateName as [State Name]
+,Business_Dim.GeneralManagerLabel as [General Manager Combo]
+,Business_Dim.BusinessUnitLabel as [Business Unit Combo]
+,Business_Dim.Division 
+,Business_Dim.LineOfBusinessLabel AS [Line of Business Combo]
+,Trip_Dim.[Date of Service] 
+,Trip_Dim.[Trip Number] 
+,AR_Fact.[Net Balance]
+,AR_Fact.[Estimated Contractual Adjustments] AS [Gross Balance] 
+,BalanceSort_Dim.[Balance Sort] 
+,PBTFinancialClass.FinancialClassCombo as [PBT Financial Class Combo]
+,PBTInsuranceClass.InsuranceClassCombo as [PBT Insurance Combo]
+,CBTFinancialClass.FinancialClassCombo as [CBT Financial Class Combo]
+,CBTInsuranceClass.InsuranceClassCombo as [CBT Insurance Combo]
+,TypeOfBusiness_Dim.[Bill as TOB]
+,TypeOfBusiness_Dim.[Full TOB] as [TOB Group - Emergency]
+,dim.CollectionPlan.CollectionPlanCombo as [Collection Plan Combo]
+,Contract_Dim.ContractCombo as [Contract Combo]
+,Queue_Dim.[Queue Status]
+,Trip_Dim.[Date of Entry]
+,ANC.TripStatus.TripStatusCode + ' - ' + ANC.TripStatus.TripStatusName as [Trip Status Combo]
+,DateOfEntryAgingBucket.[Aging Bucket Description] AS [Date of Entry Aging Bucket]
+,Business_Dim.LineOfBusinessCode as [LOB]
+,PBTInsuranceClass.InsuranceClassCode as [PBT Insurance Code]
+,CBTInsuranceClass.InsuranceClassCode as [CBT Insurance Code]
+,Contract_Dim.ContractCode as [Contract Code]
+,Trip_Dim.[Bill as Division]
+,Trip_Dim.[Bill as LOB] 
+,Patient_Dim.[Patient Name]
+,PBTInsuranceCategory.InsuranceCategoryCombo as [PBT Insurance Category Combo]
+,PBTInsuranceGroup.InsuranceGroupCombo as [PBT Insurance Group Combo]
+,CBTInsuranceCategory.InsuranceCategoryCombo as [CBT Insurance Category Combo]
+,CBTInsuranceGroup.InsuranceGroupCombo as [CBT Insurance Group Combo]
+
+FROM AR_Fact
+INNER JOIN ANC.TripStatus 
+	ON AR_Fact.TripStatusDim_PK = 
+		anc.TripStatus.TripStatusKey
+INNER JOIN BalanceSort_Dim 
+	ON AR_Fact.BalanceSortDim_PK = 
+		BalanceSort_Dim.BalanceSortDim_PK  
+INNER JOIN Business_Dim 
+	ON AR_Fact.BusinessDim_PK = 
+		Business_Dim.BusinessDim_PK 
+INNER JOIN dim.FinancialClass AS CBTFinancialClass 
+               ON AR_Fact.FinancialClassKey_CBT = 
+                  CBTFinancialClass.FinancialClassKey 
+INNER JOIN dim.InsuranceCategory AS CBTInsuranceCategory 
+               ON AR_Fact.InsuranceCategoryKey_CBT = 
+                  CBTInsuranceCategory.InsuranceCategoryKey 
+INNER JOIN dim.InsuranceClass AS CBTInsuranceClass 
+               ON AR_Fact.InsuranceClassKey_CBT = 
+                  CBTInsuranceClass.InsuranceClassKey 
+INNER JOIN dim.InsuranceGroup AS CBTInsuranceGroup 
+               ON AR_Fact.InsuranceGroupKey_CBT = 
+                  CBTInsuranceGroup.InsuranceGroupKey
+INNER JOIN Contract_Dim 
+               ON AR_Fact.ContractKey = Contract_Dim.ContractKey
+INNER JOIN AgingBuckets_Dim AS DateOfEntryAgingBucket 
+               ON AR_Fact.AgingBucketsDim_DateOfEntry_PK = 
+                  DateOfEntryAgingBucket.AgingBucketsDim_PK
+INNER JOIN dim.CollectionPlan 
+               ON AR_Fact.CollectionPlanKey = 
+                  dim.CollectionPlan.CollectionPlanKey 
+INNER JOIN Patient_Dim 
+               ON AR_Fact.PatientDim_PK = Patient_Dim.PatientDim_PK
+INNER JOIN dim.FinancialClass AS PBTFinancialClass 
+               ON AR_Fact.FinancialClassKey_PBT = 
+                  PBTFinancialClass.FinancialClassKey 
+INNER JOIN dim.InsuranceCategory AS PBTInsuranceCategory 
+               ON AR_Fact.InsuranceCategoryKey_PBT = 
+                  PBTInsuranceCategory.InsuranceCategoryKey 
+       INNER JOIN dim.InsuranceClass AS PBTInsuranceClass 
+               ON AR_Fact.InsuranceClassKey_PBT = 
+                  PBTInsuranceClass.InsuranceClassKey 
+       INNER JOIN dim.InsuranceGroup AS PBTInsuranceGroup 
+               ON AR_Fact.InsuranceGroupKey_PBT = 
+                  PBTInsuranceGroup.InsuranceGroupKey 
+INNER JOIN Queue_Dim 
+               ON AR_Fact.QueueDim_PK = Queue_Dim.QueueDim_PK
+INNER JOIN Trip_Dim 
+               ON AR_Fact.TripDim_PK = Trip_Dim.TripDim_PK
+INNER JOIN TypeOfBusiness_Dim 
+               ON AR_Fact.TypeOfBusinessDim_PK = 
+                  TypeOfBusiness_Dim.TypeOfBusinessDim_PK</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy New Data\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AMR AR]"
+                  connectionManagerRefId="Package.ConnectionManagers[AMR AR]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBS Center]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBS Center]"
+                      length="20"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBS Center]"
+                      name="PBS Center"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Financial Entity Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Financial Entity Combo]"
+                      length="113"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Financial Entity Combo]"
+                      name="Financial Entity Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[State Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[State Name]"
+                      length="20"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[State Name]"
+                      name="State Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[General Manager Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[General Manager Combo]"
+                      length="113"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[General Manager Combo]"
+                      name="General Manager Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Business Unit Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Business Unit Combo]"
+                      length="113"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Business Unit Combo]"
+                      name="Business Unit Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Division]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Division]"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Division]"
+                      name="Division"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Line of Business Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Line of Business Combo]"
+                      length="124"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Line of Business Combo]"
+                      name="Line of Business Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Service]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Date of Service]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Service]"
+                      name="Date of Service"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Trip Number]"
+                      length="15"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Number]"
+                      name="Trip Number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Net Balance]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Net Balance]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Net Balance]"
+                      name="Net Balance"
+                      precision="7"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Gross Balance]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Gross Balance]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Gross Balance]"
+                      name="Gross Balance"
+                      precision="7"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Balance Sort]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Balance Sort]"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Balance Sort]"
+                      name="Balance Sort"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Financial Class Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Financial Class Combo]"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Financial Class Combo]"
+                      name="PBT Financial Class Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Combo]"
+                      length="48"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Combo]"
+                      name="PBT Insurance Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Financial Class Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Financial Class Combo]"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Financial Class Combo]"
+                      name="CBT Financial Class Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Combo]"
+                      length="48"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Combo]"
+                      name="CBT Insurance Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as TOB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Bill as TOB]"
+                      length="255"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as TOB]"
+                      name="Bill as TOB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[TOB Group - Emergency]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TOB Group - Emergency]"
+                      length="255"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[TOB Group - Emergency]"
+                      name="TOB Group - Emergency"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Collection Plan Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Collection Plan Combo]"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Collection Plan Combo]"
+                      name="Collection Plan Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Contract Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Contract Combo]"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Contract Combo]"
+                      name="Contract Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Queue Status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Queue Status]"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Queue Status]"
+                      name="Queue Status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Date of Entry]"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry]"
+                      name="Date of Entry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Status Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Trip Status Combo]"
+                      length="268"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trip Status Combo]"
+                      name="Trip Status Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[LOB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LOB]"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[LOB]"
+                      name="LOB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Code]"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Code]"
+                      name="PBT Insurance Code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Code]"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Code]"
+                      name="CBT Insurance Code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Contract Code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Contract Code]"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Contract Code]"
+                      name="Contract Code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as Division]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Bill as Division]"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as Division]"
+                      name="Bill as Division"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as LOB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Bill as LOB]"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Bill as LOB]"
+                      name="Bill as LOB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Patient Name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Patient Name]"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Patient Name]"
+                      name="Patient Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Category Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Category Combo]"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Category Combo]"
+                      name="PBT Insurance Category Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Group Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Group Combo]"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PBT Insurance Group Combo]"
+                      name="PBT Insurance Group Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Category Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Category Combo]"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Category Combo]"
+                      name="CBT Insurance Category Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Group Combo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Group Combo]"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[CBT Insurance Group Combo]"
+                      name="CBT Insurance Group Combo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry Aging Bucket]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Date of Entry Aging Bucket]"
+                      length="15"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Date of Entry Aging Bucket]"
+                      name="Date of Entry Aging Bucket"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBS Center]"
+                      dataType="wstr"
+                      length="20"
+                      name="PBS Center" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Financial Entity Combo]"
+                      dataType="wstr"
+                      length="113"
+                      name="Financial Entity Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[State Name]"
+                      dataType="wstr"
+                      length="20"
+                      name="State Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[General Manager Combo]"
+                      dataType="wstr"
+                      length="113"
+                      name="General Manager Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Business Unit Combo]"
+                      dataType="wstr"
+                      length="113"
+                      name="Business Unit Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Division]"
+                      dataType="wstr"
+                      length="10"
+                      name="Division" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Line of Business Combo]"
+                      dataType="wstr"
+                      length="124"
+                      name="Line of Business Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Date of Service]"
+                      dataType="dbDate"
+                      name="Date of Service" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Trip Number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Trip Number" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Net Balance]"
+                      dataType="numeric"
+                      name="Net Balance"
+                      precision="7"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Gross Balance]"
+                      dataType="numeric"
+                      name="Gross Balance"
+                      precision="7"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Balance Sort]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Balance Sort" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Financial Class Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="PBT Financial Class Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Combo]"
+                      dataType="wstr"
+                      length="48"
+                      name="PBT Insurance Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Financial Class Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="CBT Financial Class Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Combo]"
+                      dataType="wstr"
+                      length="48"
+                      name="CBT Insurance Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Bill as TOB]"
+                      dataType="wstr"
+                      length="255"
+                      name="Bill as TOB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TOB Group - Emergency]"
+                      dataType="wstr"
+                      length="255"
+                      name="TOB Group - Emergency" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Collection Plan Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="Collection Plan Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Contract Combo]"
+                      dataType="wstr"
+                      length="43"
+                      name="Contract Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Queue Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Queue Status" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Date of Entry]"
+                      dataType="dbDate"
+                      name="Date of Entry" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Trip Status Combo]"
+                      dataType="wstr"
+                      length="268"
+                      name="Trip Status Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LOB]"
+                      dataType="wstr"
+                      length="10"
+                      name="LOB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Code]"
+                      dataType="wstr"
+                      length="10"
+                      name="PBT Insurance Code" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Code]"
+                      dataType="wstr"
+                      length="10"
+                      name="CBT Insurance Code" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Contract Code]"
+                      dataType="wstr"
+                      length="10"
+                      name="Contract Code" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Bill as Division]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Bill as Division" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Bill as LOB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Bill as LOB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Patient Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Patient Name" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Category Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="PBT Insurance Category Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PBT Insurance Group Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="PBT Insurance Group Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Category Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="CBT Insurance Category Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CBT Insurance Group Combo]"
+                      dataType="wstr"
+                      length="58"
+                      name="CBT Insurance Group Combo" />
+                    <externalMetadataColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Date of Entry Aging Bucket]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Date of Entry Aging Bucket" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBS Center]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBS Center]"
+                      name="PBS Center" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Financial Entity Combo]"
+                      dataType="wstr"
+                      length="113"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Financial Entity Combo]"
+                      name="Financial Entity Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State Name]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State Name]"
+                      name="State Name" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[General Manager Combo]"
+                      dataType="wstr"
+                      length="113"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[General Manager Combo]"
+                      name="General Manager Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Business Unit Combo]"
+                      dataType="wstr"
+                      length="113"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Business Unit Combo]"
+                      name="Business Unit Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Division]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Division]"
+                      name="Division" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Line of Business Combo]"
+                      dataType="wstr"
+                      length="124"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Line of Business Combo]"
+                      name="Line of Business Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Date of Service]"
+                      dataType="dbDate"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Date of Service]"
+                      name="Date of Service" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Trip Number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Trip Number]"
+                      name="Trip Number" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Net Balance]"
+                      dataType="numeric"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Net Balance]"
+                      name="Net Balance"
+                      precision="7"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Gross Balance]"
+                      dataType="numeric"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Gross Balance]"
+                      name="Gross Balance"
+                      precision="7"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Balance Sort]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Balance Sort]"
+                      name="Balance Sort" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Financial Class Combo]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Financial Class Combo]"
+                      name="PBT Financial Class Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Combo]"
+                      dataType="wstr"
+                      length="48"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Combo]"
+                      name="PBT Insurance Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Financial Class Combo]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Financial Class Combo]"
+                      name="CBT Financial Class Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Combo]"
+                      dataType="wstr"
+                      length="48"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Combo]"
+                      name="CBT Insurance Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Bill as TOB]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Bill as TOB]"
+                      name="Bill as TOB" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TOB Group - Emergency]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TOB Group - Emergency]"
+                      name="TOB Group - Emergency" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Collection Plan Combo]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Collection Plan Combo]"
+                      name="Collection Plan Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Contract Combo]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Contract Combo]"
+                      name="Contract Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Queue Status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Queue Status]"
+                      name="Queue Status" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Date of Entry]"
+                      dataType="dbDate"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Date of Entry]"
+                      name="Date of Entry" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Trip Status Combo]"
+                      dataType="wstr"
+                      length="268"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Trip Status Combo]"
+                      name="Trip Status Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Date of Entry Aging Bucket]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Date of Entry Aging Bucket]"
+                      name="Date of Entry Aging Bucket" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LOB]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LOB]"
+                      name="LOB" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Code]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Code]"
+                      name="PBT Insurance Code" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Code]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Code]"
+                      name="CBT Insurance Code" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Contract Code]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Contract Code]"
+                      name="Contract Code" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Bill as Division]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Bill as Division]"
+                      name="Bill as Division" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Bill as LOB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Bill as LOB]"
+                      name="Bill as LOB" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Patient Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Patient Name]"
+                      name="Patient Name" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Category Combo]"
+                      dataType="wstr"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Category Combo]"
+                      name="PBT Insurance Category Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Group Combo]"
+                      dataType="wstr"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PBT Insurance Group Combo]"
+                      name="PBT Insurance Group Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Category Combo]"
+                      dataType="wstr"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Category Combo]"
+                      name="CBT Insurance Category Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Group Combo]"
+                      dataType="wstr"
+                      length="58"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CBT Insurance Group Combo]"
+                      name="CBT Insurance Group Combo" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy New Data.Paths[Data Conversion Output]"
+              endId="Package\Copy New Data\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Copy New Data\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Copy New Data.Paths[OLE DB Source Output]"
+              endId="Package\Copy New Data\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy New Data\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{8F33A7B7-CB3B-405B-A41C-F306C3EF4C70}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">FinancialClasses</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Extractor Data]"
+                  connectionManagerRefId="Package.ConnectionManagers[Extractor Data]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FinancialClassKey]"
+                      cachedDataType="i4"
+                      cachedName="FinancialClassKey"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassKey]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassKey]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FinancialClassCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="FinancialClassCode"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassCode]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassCode]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FinancialClassName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="FinancialClassName"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassName]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassName]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FinancialClassDate]"
+                      cachedDataType="dbDate"
+                      cachedName="FinancialClassDate"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassDate]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassDate]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FE]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="FE"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FE]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CreatedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="CreatedDate"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreatedDate]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreatedDate]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ModifiedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ModifiedDate"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ModifiedDate]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[ModifiedDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassKey]"
+                      dataType="i4"
+                      name="FinancialClassKey" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="FinancialClassCode" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassName]"
+                      dataType="wstr"
+                      length="30"
+                      name="FinancialClassName" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FinancialClassDate]"
+                      dataType="date"
+                      name="FinancialClassDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      name="FE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreatedDate]"
+                      dataType="date"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ModifiedDate]"
+                      dataType="date"
+                      name="ModifiedDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[ANC].[FinancialClass]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AMR AR]"
+                  connectionManagerRefId="Package.ConnectionManagers[AMR AR]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassKey]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassKey]"
+                      name="FinancialClassKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassCode]"
+                      length="10"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassCode]"
+                      name="FinancialClassCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassName]"
+                      length="30"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassName]"
+                      name="FinancialClassName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassDate]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FinancialClassDate]"
+                      name="FinancialClassDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FE]"
+                      length="7"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[FE]"
+                      name="FE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreatedDate]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreatedDate]"
+                      name="CreatedDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ModifiedDate]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[ModifiedDate]"
+                      name="ModifiedDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassKey]"
+                      dataType="i4"
+                      name="FinancialClassKey" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="FinancialClassCode" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassName]"
+                      dataType="wstr"
+                      length="30"
+                      name="FinancialClassName" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FinancialClassDate]"
+                      dataType="dbDate"
+                      name="FinancialClassDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      name="FE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassKey]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassKey]"
+                      name="FinancialClassKey" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassCode]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassCode]"
+                      name="FinancialClassCode" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassName]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassName]"
+                      name="FinancialClassName" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FinancialClassDate]"
+                      name="FinancialClassDate" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FE]"
+                      dataType="wstr"
+                      length="7"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FE]"
+                      name="FE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreatedDate]"
+                      name="CreatedDate" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ModifiedDate]"
+                      name="ModifiedDate" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[OLE DB Source Output]"
+              endId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{6D0D4E4A-8566-40BD-BA4C-48789E1BBC55}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="3">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D2C5EC8F-734A-4E51-B0DD-44150729FFDE}"
+          SQLTask:SqlStatementSource="delete from FinancialClasses" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task 1"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{80B7DDBF-991E-43CC-91F7-FECCA8792BF1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task 1"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D2C5EC8F-734A-4E51-B0DD-44150729FFDE}"
+          SQLTask:SqlStatementSource="delete from AR_Data" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Failure"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{522BEDA6-A582-46B5-A736-06DDA8AFA914}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Failure"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{035349F4-74A0-4FE9-A710-2835EC01B72A}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="raghvendra.singh@gmr.net"
+          SendMailTask:Subject="Extractor Update Failed"
+          SendMailTask:MessageSource="Extractor Update Failed" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reload Extractor Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4E83DE29-BE68-44F6-8AD8-CDD47076CB75}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reload Extractor Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D34BEDE3-23D3-4A3C-B805-CEEFB18E7DB6}"
+          SQLTask:SqlStatementSource="IF OBJECT_ID('dbo.Extractor_Data', 'U') IS NOT NULL&#xA;DROP TABLE dbo.Extractor_Data&#xA;&#xA;Select * into dbo.Extractor_Data from v_Extractor_Data" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Success"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{EEF42674-BDDC-4D54-B101-3A973CE8E27C}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Success"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="2">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[User::EmailTo]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{035349F4-74A0-4FE9-A710-2835EC01B72A}"
+          SendMailTask:From="AMRPBSReports@evhc.net"
+          SendMailTask:To="raghvendra.singh@gmr.net"
+          SendMailTask:Subject="Extractor Table Updated Successfully"
+          SendMailTask:MessageSource="Extractor Table Updated Successfully" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B9339938-DDB1-4F3D-919F-4360DEE0EB7C}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Data Flow Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{6BD61DE2-C752-4B01-8EA6-3B2D1843A885}"
+      DTS:From="Package\Execute SQL Task 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Copy New Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{480A09DE-1F97-4B70-8EFA-FF3CCF5A8195}"
+      DTS:From="Package\Reload Extractor Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Success" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{4B2267CB-E8E9-4B5C-8F56-0FA6C83941DD}"
+      DTS:From="Package\Reload Extractor Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Failure"
+      DTS:Value="1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Copy New Data"
+          TopLeft="243.122641509434,111.349056603774" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Data Flow Task"
+          TopLeft="5.50000000000001,87.3867924528302" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Execute SQL Task"
+          TopLeft="20.4811320754717,5.5" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Execute SQL Task 1"
+          TopLeft="246.103773584906,38.3679245283019" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Failure"
+          TopLeft="555.160377358491,221.575471698113" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Reload Extractor Table"
+          TopLeft="440.292452830189,103.537735849057" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Success"
+          TopLeft="401.424528301887,220.556603773585" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="88.3679245283019,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-14.9811320754717,37.9622641509434"
+              Start="0,0"
+              End="-14.9811320754717,30.4622641509434">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-14.9811320754717,18.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-14.9811320754717,30.4622641509434" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="313.990566037736,82.2924528301887">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-2.98113207547169,29.0566037735849"
+              Start="0,0"
+              End="-2.98113207547169,21.5566037735849">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5283018867924" />
+                  <mssgle:LineSegment
+                    End="-2.98113207547169,14.5283018867924" />
+                  <mssgle:LineSegment
+                    End="-2.98113207547169,21.5566037735849" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="487.424528301887,147.462264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-18.1132075471698,73.0943396226415"
+              Start="0,0"
+              End="-18.1132075471698,65.5943396226415">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5283018867925" />
+                  <mssgle:LineSegment
+                    End="-18.1132075471698,36.5283018867925" />
+                  <mssgle:LineSegment
+                    End="-18.1132075471698,65.5943396226415" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="528.933962264151,147.462264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="94.1132075471698,74.1132075471698"
+              Start="0,0"
+              End="94.1132075471698,66.6132075471698">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.0566037735849" />
+                  <mssgle:LineSegment
+                    End="94.1132075471698,37.0566037735849" />
+                  <mssgle:LineSegment
+                    End="94.1132075471698,66.6132075471698" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="31.8152561173349,42.0566037735849,30.4826953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[AMR AR]">
+    <DataSourceID>AMR AR</DataSourceID>
+  </ConnectionManager>
+  <ConnectionManager
+    design-time-name="Package.ConnectionManagers[Extractor Data]">
+    <DataSourceID>Extractor Data</DataSourceID>
+  </ConnectionManager>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
